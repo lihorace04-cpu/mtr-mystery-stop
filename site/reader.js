@@ -49,7 +49,7 @@ function fieldLesson(r){
  const setting=esc(r.location.split('；')[0])
  const backLabel=({home:'首頁',network:'文化地圖',photos:'影像館',saved:'文化車票',newphotos:'實拍課堂'})[returnTo]||'車站圖鑑'
  document.title=r.n+'｜'+lessonName(r)
- const lead='<div class=lessonNav>'+A(returnTo||'library','← '+backLabel)+'<b>'+r.n+'　/　'+r.en+'</b></div><h1>'+esc(lessonName(r))+'</h1><div class=sitePlace>'+setting+'</div>'
+ const lead='<div class=lessonNav>'+A(returnTo||'library','← '+backLabel)+'<b>'+r.n+'　/　'+r.en+'</b></div><div class="storyTitle"><div><h1>'+esc(lessonName(r))+'</h1><div class=sitePlace>'+setting+'</div></div><span aria-hidden="true">'+esc(r.code)+'</span></div>'
  const paper='<section class=fieldNotes><div><small>帶回自己的生活</small><h2>'+esc(r.prompt)+'</h2><p>'+esc(r.question)+'</p><details><summary>看看一種解釋</summary><p>'+esc(r.answer)+'</p></details></div><div class=writing><label for=obs>我看到的細節</label><textarea id=obs rows=2 maxlength=420 placeholder="讓我停下來的是……"></textarea><label for=thought>我的理解</label><textarea id=thought rows=3 maxlength=600 placeholder="這個設計讓我想起……"></textarea>'+B('keep',notes[r.id]?'更新原有手記':'收藏這堂課','cta')+'<p id=kept role=status></p></div></section>'
  const compare='<section class=pairFurther><small>跨站對讀</small><h3>'+esc(chain.question)+'</h3><div class=destinations>'+near.map(a=>A('read-'+a.id,nextVisual(a)+'<span><b>'+a.n+' →</b>'+esc(lessonName(a))+'</span>','nextStop')).join('')+'</div></section>'
  const info='<section class=researchFoot><small>'+esc(r.lines)+'　/　'+r.id+'　/　V75 資料</small><p>研究記錄的位置　·　'+esc(r.location)+'</p><em>相片記錄拍攝當時的情況，位置及現況待實地核實。</em><div class=byline>'+studyRefs(r)+extraEvidence(r)+'</div>'+(r.grade!=='A'?'<p>本課待補證　/　'+esc(r.gap)+'</p>':'')+research(r)+'</section>'

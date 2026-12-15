@@ -9,7 +9,8 @@ function openReel(){
  function paint(i,focus){
   reelIndex=(i+stories.length)%stories.length
   const [id,title,copy,name]=stories[reelIndex],r=catalog[id],j=pictureIndices(r)[0],p=frames[r.n][j]
-  el.innerHTML='<div class=still><button class=illustrated data-frame="'+r.n+'" data-lesson="'+id+'" data-number="'+j+'" aria-label="放大相片"><img src="'+p.src+'" alt="'+esc(p.title)+'"><span>'+r.n+'站　/　'+p.year+'　⤢</span></button></div><div class=leadText><small>香港車站故事　 /　 0'+(reelIndex+1)+' — 03</small><h1>'+title+'</h1><p>'+copy+'</p><div class=leadActions>'+A('draw',icon('box')+'抽一個未知車站','cta')+A('trip','按我的行程抽站 →')+'</div><div class=readFilm>'+A('read-'+id,'讀'+name+' ↗')+'</div></div><div class=reelNav>'+B('rewind','←')+B('forward','→')+'<i></i><b>0'+(reelIndex+1)+'</b></div>'
+  el.innerHTML='<div class=still><button class=illustrated data-frame="'+r.n+'" data-lesson="'+id+'" data-number="'+j+'" aria-label="放大相片"><img src="'+p.src+'" alt="'+esc(p.title)+'"><span>'+r.n+'站　/　'+p.year+'　⤢</span></button></div><div class=leadText><small>下一站，一個未被發現的設計故事</small><h1>'+title+'</h1><p>'+copy+'</p><div class=leadActions>'+A('draw',icon('box')+'抽一個未知車站','cta')+A('trip','按我的行程抽站 →')+'</div><div class=readFilm>'+A('read-'+id,'讀'+name+' ↗')+'</div></div><div class=reelNav>'+B('rewind','←')+B('forward','→')+'<i></i><b>0'+(reelIndex+1)+'</b></div>'
+  el.dataset.scene = String(reelIndex)
   const cuts=document.createElement('div')
   cuts.className='cuts'
   stories.forEach(([key,,,label],index)=>{
@@ -49,7 +50,10 @@ function hiddenStory(r){
  'V21-009':'行李的主人早已離開，舊箱子還在講述跨境的旅程。',
  'V22-009':'昔日竹竿上晾着的衣服，今天竟然用金屬做成。'
  }
- return lines[r.id]||(r.track.includes('C')?'如果每天只經過幾秒，這件作品會用甚麼留住你的目光？':r.track.includes('B')?'城市變了模樣，車站裏還留着哪些舊日的線索？':'從一個小細節，看設計怎樣改變每天走過的路。')
+ const hook = readings[r.id]?.[0]
+ if (lines[r.id]) return lines[r.id]
+ if (hook && !hook.includes(r.n)) return hook
+ return (r.track.includes('C')?'如果每天只經過幾秒，這件作品會用甚麼留住你的目光？':r.track.includes('B')?'城市變了模樣，車站裏還留着哪些舊日的線索？':'從一個小細節，看設計怎樣改變每天走過的路。')
 }
 function departure(route=null){
  const groups=new Map()
@@ -66,7 +70,7 @@ function departure(route=null){
  if(candidates.length>1)candidates=candidates.filter(n=>n!==previous)
  const pick=a=>a[Math.floor(Math.random()*a.length)]
  const n=pick(candidates),r=pick(groups.get(n)),p=lensPhotos(n)[pictureIndices(r)[0]],step=studyFor(r).steps[0]
- main.innerHTML='<section class=depot><div class=drawHeading><div><small>站台盲盒　 /　 MYSTERY STOP</small><h1>下一站，讓好奇心帶路。</h1></div>'+A('trip','按行程抽站　→','ticket')+'</div><div class=themes aria-label="選擇盲盒主題">'+tracksDraw.map((x,i)=>'<button aria-pressed="'+(i===drawFilter)+'">'+x+'</button>').join('')+'</div><div id=pass><div class=windowPhoto><img src="'+p.src+'" alt="" style="transform-origin:'+step.x+'% '+step.y+'%"><div class=shutters aria-hidden=true><i></i><i></i></div></div><div class=stub><small>香港　 /　 數碼單程票</small><div id=stubText></div><div class=punch aria-hidden=true></div></div></div><div class=drawFoot>'+A('library','自行選站　→')+'<span>按主題從 '+names.length+' 站抽取，優先未收藏站。只供線上閱讀。</span></div></section>'
+ main.innerHTML='<section class=depot><div class=drawHeading><div><small>站台盲盒　 /　 MYSTERY STOP</small><h1>下一站，會遇見甚麼？</h1></div>'+A('trip','按行程抽站　→','ticket')+'</div><div class=themes aria-label="選擇盲盒主題">'+tracksDraw.map((x,i)=>'<button aria-pressed="'+(i===drawFilter)+'">'+x+'</button>').join('')+'</div><div id=pass><div class=windowPhoto><img src="'+p.src+'" alt="" style="transform-origin:'+step.x+'% '+step.y+'%"><div class=shutters aria-hidden=true><i></i><i></i></div></div><div class=stub><small>香港　 /　 數碼單程票</small><div id=stubText></div><div class=punch aria-hidden=true></div></div></div><div class=drawFoot>'+A('library','自行選站　→')+'<span>按主題從 '+names.length+' 站抽取，優先未收藏站。只供線上閱讀。</span></div></section>'
  if(route){
   $('.themes').remove()
   $('.drawHeading h1').textContent='沿途，有一站在等你。'
@@ -74,6 +78,16 @@ function departure(route=null){
   $('.drawFoot span').textContent='從所選的 '+names.length+' 站抽取 · 線上閱讀'
  }
  const stub=$('#stubText')
+ const clue = step
+ const detail = document.createElement('div')
+ detail.className = 'filmDetail'
+ detail.setAttribute('aria-hidden', 'true')
+ const closeUp = document.createElement('img')
+ closeUp.src = p.src
+ closeUp.alt = ''
+ closeUp.style.transformOrigin = clue.x + '% ' + clue.y + '%'
+ detail.append(closeUp)
+ document.querySelector('.stub').prepend(detail)
  stub.innerHTML='<div class=unknown>？<span>未揭曉</span></div><p>'+esc(hiddenStory(r))+'</p>'+B('unlock',icon('box')+'打開車門','cta')
  document.querySelectorAll('.themes button').forEach((b,i)=>b.onclick=()=>{if(i===drawFilter)return;drawFilter=i;departure();document.querySelectorAll('.themes button')[i].focus({preventScroll:true})})
  const chime=document.createElement('button')
@@ -87,7 +101,15 @@ function departure(route=null){
   clearTimeout(timer)
   $('#pass').classList.remove('passing')
   drawnHere.push(n);put('lastStation',n);$('#pass').classList.add('arrived')
-  const photo=$('.windowPhoto img');photo.alt=p.title
+  const photo = $('.windowPhoto img')
+  photo.alt = p.title
+  const setPanorama = () => {
+   if (photo.naturalWidth > photo.naturalHeight * 2.4) {
+    photo.parentElement.classList.add('panorama')
+   }
+  }
+  if (photo.complete) setPanorama()
+  else photo.addEventListener('load', setPanorama, { once: true })
   $('.windowPhoto').insertAdjacentHTML('beforeend','<button class=passZoom data-frame="'+n+'" data-lesson="'+r.id+'" data-number="'+pictureIndices(r)[0]+'" aria-label="放大照片">⤢</button>')
   stub.innerHTML='<h2 tabindex=-1>'+n+' <em>'+r.en+'</em></h2><small>'+esc(r.lines)+'</small><h3>'+esc(lessonName(r))+'</h3><p>'+esc(essays[r.id][1].split('。')[0])+'。</p>'+A('read-'+r.id,'走進'+n+'站','cta')+B('againDraw','再抽一站 ↻')
   $('#stubText h2').focus({preventScroll:true})

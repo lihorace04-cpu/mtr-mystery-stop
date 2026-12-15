@@ -1,0 +1,78 @@
+@media screen {
+ body,body.light { --paper:#f5f2eb; --ink:#122321; --line:#c8c5bb; background-color:var(--paper) }
+ body:has(#reel),body:has(.depot){background:#081314;color:#fff8ea}
+ #reel { --night:#081314; min-height:clamp(740px,92svh,990px) }
+ #reel .still{left:9%}
+ #reel .still button:after{background:linear-gradient(90deg,#081314,#081314b0 24%,transparent 63%),linear-gradient(0deg,#081314,transparent 37%)}
+ #reel .leadText{padding-bottom:150px}
+ #reel .leadText small{font:600 clamp(17px,1.37vw,23px)/1.6 var(--serif);letter-spacing:.1em;color:#ffda97}
+ #reel .leadText small:before{display:none}
+ #reel .leadText h1{font-size:clamp(53px,5.5vw,98px);letter-spacing:.035em;line-height:1.23;margin:25px 0}
+ #reel .leadText p{border-left:2px solid #ffce83;padding-left:16px;max-width:22em}
+ #reel .cuts button{border-radius:0;aspect-ratio:1.64}
+ #reel .cuts{gap:7px;bottom:38px}
+ #reel .cuts button[aria-pressed=true]{border-width:1px;box-shadow:0 5px 0 -2px #ffda91}
+ #reel .still span{border-radius:0;border-left:2px solid #ffda91}
+ .depot .drawHeading h1,.depot .drawFoot a,.depot .soundSwitch,.depot .themes button,body:has(.depot) footer a{color:#fff6e5}
+ .depot .drawHeading small,.depot .drawFoot span,body:has(.depot) footer em{color:#d8cbb5}
+ .depot .drawHeading .ticket,.depot .themes button{background:transparent;border:1px solid #60706c}
+ .depot .themes button[aria-pressed=true]{background:#ffdb97;color:#0a1817;border-color:#ffdb97}
+ .depot #pass{background:#132827;border-radius:5px;box-shadow:0 16px 38px #0003}
+ .depot .stub{border-color:#9d9a8070;padding:32px 8%}
+ .depot .stub:before,.depot .stub:after{background:#081314}
+ .depot .windowPhoto{background:#030d0c;min-height:490px}
+ .depot .stub small{color:#fbd999}
+ .depot .punch{height:14px;opacity:.45}
+ .depot #pass:not(.arrived) .unknown{font:500 15px/1.6 sans-serif;margin:14px 0 0;color:#f5d7a2}
+ .depot #pass:not(.arrived) #stubText p{font:700 clamp(26px,2.1vw,38px)/1.6 var(--serif);text-wrap:pretty;margin:14px 0 26px}
+ .filmDetail{display:none}
+ .arrived .filmDetail{display:block;overflow:hidden;height:86px;margin-bottom:19px;border-block:1px solid #f7df9b66}
+ .filmDetail img{width:100%;height:100%;object-fit:cover;transform:scale(2)}
+ .reader .storyTitle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 28px}
+ .reader .storyTitle h1{margin:0 0 12px;font-size:clamp(30px,3.5vw,62px)}
+ .storyTitle .sitePlace{margin:0}
+ .storyTitle>span{font:italic 700 clamp(60px,8vw,148px)/1 Georgia;color:#183d351c;letter-spacing:-.08em;padding-right:.1em}
+ .reader .photoPlates .fullFrame,.reader .studioBlock,.reader .workshop{border-radius:2px}
+ .reader .studioBlock{background-color:#0b201f}
+ .reader .scopeTabs button[aria-pressed=true]{background:#ffda97}
+ .reader .lessonNav{border-bottom:1px solid #0c302c}
+ .reader .provenance>small,.reader .closeRead>small{font:600 16px var(--serif);letter-spacing:.09em}
+ .reader .provenance p{font:600 clamp(18px,1.52vw,24px)/1.85 var(--serif)}
+ .reader .photoPlates figcaption{border-left-color:#b94420}
+ main .cards>.storycard{border-radius:3px}
+ main .cards>.storycard:after{background:linear-gradient(0deg,#03100ffe, #03100fa8 34%,transparent 72%)}
+ .cards>.storycard .caption strong{letter-spacing:.1em}
+ .cards>.storycard .caption em{font-style:normal}
+ body:is([data-page="saved"],[data-page="profile"],[data-page="library"],[data-page="network"],[data-page="zine"],[data-page="trip"]) main h1{letter-spacing:.045em;color:#112e2b}
+ .feature,.record,.shelf,.chapter,.issueEdit,.setup aside{border-radius:3px}
+ @media(min-width:851px) and (prefers-reduced-motion:no-preference){
+  body:not(.pref1) #reel .still img{animation:approach 9s ease-out both}
+  @keyframes approach{from{transform:scale(1.056)}to{transform:scale(1)}}
+  body:not(.pref1) .arrived .filmDetail{animation:expose .58s ease-out both}
+  @keyframes expose{from{clip-path:inset(0 95% 0 0)}to{clip-path:inset(0)}}
+ }
+ @media(max-width:850px){
+  #reel{min-height:0}
+  #reel .still{left:0;height:clamp(310px,95vw,512px)}
+  #reel .still button:after{background:linear-gradient(0deg,#081314,transparent 35%)}
+  #reel .leadText{padding:0 5% 9px;margin-top:-34px}
+  #reel .leadText small{font-size:clamp(14px,4vw,19px);letter-spacing:.055em}
+  #reel .leadText h1{font-size:clamp(33px,9.2vw,48px);margin:10px 0}
+  #reel .leadText p{padding-left:12px;line-height:1.65;margin-bottom:13px}
+  #reel .cuts{bottom:auto}
+  .depot .windowPhoto{min-height:0;height:clamp(180px,53vw,340px)}
+  .depot .stub{padding:18px 6%}
+  .depot #pass:not(.arrived) #stubText p{font-size:21px;margin:8px 0 14px}
+  .arrived .filmDetail{height:52px;margin-bottom:12px}
+  .storyTitle>span{display:none}
+  .reader .storyTitle{padding:14px 0}
+ }
+}
+
+@media screen and (max-width:850px) {
+ .depot .arrived .windowPhoto.panorama { height:clamp(110px,32vw,235px) }
+}
+@media screen and (min-width:851px) {
+ #reel .still { left:16% }
+ #reel .still button:after { background:linear-gradient(90deg,#081314,#081314b8 22%,transparent 56%),linear-gradient(0deg,#081314,transparent 37%) }
+}
