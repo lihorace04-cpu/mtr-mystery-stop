@@ -486,7 +486,7 @@ const englishCopy = {
  "車道上的字": "Words on the driveway.",
  "遠處的巴士": "A far-off bus.",
  "← 上一步": "♪ Bang, bang, bang, boom, bang, whoa, whoa, hey, whoa, come",
- "站台盲盒課堂": "The station blind box.",
+ "站間": "The station blind box.",
  "宋皇臺": "Sung Wong Toi",
  "上環以後": "Sheung Wan, later",
  "九龍灣": "Kowloon Bay",
@@ -3077,7 +3077,7 @@ const englishCopy = {
  "油塘站　／　2023　⤢": "Yau Tong Station / 2023 ⁇",
  "讀油塘的陶瓷人物 ↗": "The pottery character of Yau Tong.",
  "北角地面上低調的弧線": "North Point low-key arc line on the ground",
- "站台盲盒課堂　/　獨立文化學習計劃": "Site blind box classroom / Independent cultural learning programme",
+ "站間　/　獨立文化學習計劃": "Site blind box classroom / Independent cultural learning programme",
  "大埔墟十片葉子裏的尺度差異": "Tai Po Market's scale difference in ten leaf leaves",
  "上水的雙魚河變成流線和水滴": "The river is a stream and a drop.",
  "青衣大堂裏看得見的氣流": "The air currents that can be seen in the lobby of Tsing Yi.",
@@ -6123,7 +6123,7 @@ const editedCopy = {
  "收藏館": "Collection",
  "收藏": "Saved",
  "我的": "Profile",
- "站台盲盒課堂": "MTR Mystery Stop",
+ "站間": "Between Stops",
  "開啟盲盒": "Draw a stop",
  "下一站，": "Next stop,",
  "一個未被發現": "a hidden",
@@ -6153,7 +6153,7 @@ const editedCopy = {
  "同一個月台，十年前的終點站是哪裏？": "Where did this line end ten years earlier?",
  "翻開歷史相片特輯": "Compare the photographs",
  "跨站文化專題": "Stories across stations",
- "站台盲盒課堂　/　獨立文化學習計劃": "MTR Mystery Stop · Independent cultural learning project",
+ "站間　/　獨立文化學習計劃": "Between Stops · Independent cultural learning project",
  "關於計劃": "About",
  "閱讀設定": "Reading settings",
  "車站影像館": "Photo archive",
@@ -7548,3 +7548,6 @@ const focusEnglish = {
   "Read the interchange first as a driver and then as a passenger."
  ]
 }
+
+Object.assign(editedCopy,{'站台盲盒課堂':'Mystery Stop Classroom','站間　/　獨立文化學習計劃':'Between Stops · Independent cultural learning project'})
+Object.assign(editedCopy,{'香港車站故事':'Hong Kong Station Stories'})

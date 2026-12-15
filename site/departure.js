@@ -82,7 +82,7 @@ function departure(route=null){
  if(candidates.length>1)candidates=candidates.filter(n=>n!==previous)
  const pick=a=>a[Math.floor(Math.random()*a.length)]
  const n=pick(candidates),r=pick(groups.get(n)),p=lensPhotos(n)[pictureIndices(r)[0]],step=studyFor(r).steps[0]
- main.innerHTML='<section class=depot><div class=drawHeading><div><small>站台盲盒　 /　 MYSTERY STOP</small><h1>下一站，會遇見甚麼？</h1></div>'+A('trip','按行程抽站　→','ticket')+'</div><div class=themes aria-label="選擇盲盒主題">'+tracksDraw.map((x,i)=>'<button aria-pressed="'+(i===drawFilter)+'">'+x+'</button>').join('')+'</div><div id=pass><div class=windowPhoto><img src="'+p.src+'" alt="" style="transform-origin:'+step.x+'% '+step.y+'%"><div class=shutters aria-hidden=true><i></i><i></i></div></div><div class=stub><small>香港　 /　 數碼單程票</small><div id=stubText></div><div class=punch aria-hidden=true></div></div></div><div class=drawFoot>'+A('library','自行選站　→')+'<span>按主題從 '+names.length+' 站抽取，優先未收藏站。只供線上閱讀。</span></div></section>'
+ main.innerHTML='<section class=depot><div class=drawHeading><div><small>站台盲盒課堂</small><h1>下一站，會遇見甚麼？</h1></div>'+A('trip','按行程抽站　→','ticket')+'</div><div class=themes aria-label="選擇盲盒主題">'+tracksDraw.map((x,i)=>'<button aria-pressed="'+(i===drawFilter)+'">'+x+'</button>').join('')+'</div><div id=pass><div class=windowPhoto><img src="'+p.src+'" alt="" style="transform-origin:'+step.x+'% '+step.y+'%"><div class=shutters aria-hidden=true><i></i><i></i></div></div><div class=stub><small>香港　 /　 數碼單程票</small><div id=stubText></div><div class=punch aria-hidden=true></div></div></div><div class=drawFoot>'+A('library','自行選站　→')+'<span>按主題從 '+names.length+' 站抽取，優先未收藏站。只供線上閱讀。</span></div></section>'
  if(route){
   $('.themes').remove()
   $('.drawHeading h1').textContent='沿途，有一站在等你。'

@@ -68,7 +68,7 @@ const languageMode = (() => {
     if (key.startsWith('數碼試讀')) return key.replace('數碼試讀','Online lesson')
     if (key.includes('邱德樹')&&key.includes('全景'))return key.replace('邱德樹《心花怒放》全景','A Flower in Blossom by 邱德樹')
     if (key.includes('印記只記錄')) return '● Saved    ○ Unexplored · Online collection only'
-    if (key.includes('站台盲盒課堂')&&key.includes('｜')) return translate(key.split('｜')[0].trim())+' | MTR Mystery Stop'
+    if (key.endsWith('站間')&&key.includes('｜')) return translate(key.split('｜')[0].trim())+' | Between Stops'
     if (key.startsWith('檔名')) return text.replace('檔名','File')
     if (key.startsWith('按主題從 ')) return 'Draw from '+key.match(/\d+/)[0]+' stations. Unsaved stops come first. Online only.'
     if (key.startsWith('數碼抽課')) return 'Draw · '+key.match(/\d+/)?.[0]+' lessons'
@@ -94,7 +94,7 @@ const languageMode = (() => {
     const source=last && last.output===value ? last.source : value
     if (!chinese.test(source)) return
     const parent=node.nodeType===3 ? node.parentElement : node
-    if (!parent||parent.closest('script,style,textarea,.memo,.issueCover h1,.issueCover p,.endSheet h2,[data-language]')) return
+    if (!parent||parent.closest('.wordmark,script,style,textarea,.memo,.issueCover h1,.issueCover p,.endSheet h2,[data-language]')) return
     if (parent.matches('option:not([value])')) parent.value=source
     let output=english ? translate(source) : source
     if (english && parent.matches('#pass:not(.arrived) #stubText p')) {

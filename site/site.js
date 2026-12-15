@@ -125,6 +125,6 @@ function collection(){
  }
  if(page==='zine')book();else paint()
 }
-function download(text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));a.download='站台盲盒課堂-私人手記.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function download(text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));a.download='站間-私人手記.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
 window.onhashchange=render;render()

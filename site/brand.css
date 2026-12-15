@@ -1,0 +1,11 @@
+body header a.brand:has(.wordmark){display:inline-flex;align-items:center;gap:10px;width:max-content;flex:none;text-decoration:none}
+body header a.brand .portal[src]{display:block!important;width:44px;height:44px;filter:none;transform:none}
+header .brand .wordmark{display:grid;gap:5px;font:700 27px/1 "Songti TC","PMingLiU","Noto Serif TC",serif;letter-spacing:.22em;color:#fff3d8;text-align:left}
+header .wordmark small{font:600 10px/1 Georgia,serif;letter-spacing:.125em;text-transform:uppercase;white-space:nowrap;color:#f5d9a5}
+@media(max-width:600px){
+body header a.brand:has(.wordmark){gap:7px}
+body header a.brand .portal[src]{width:35px;height:35px}
+header .brand .wordmark{font-size:21px;gap:4px}
+header .wordmark small{font-size:8px;letter-spacing:.08em}
+}
+@media(max-width:360px){header .wordmark small{display:none}}

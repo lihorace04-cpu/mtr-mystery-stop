@@ -16,11 +16,11 @@ function icon(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="non
 function shell(){
  const current=page==='network'?'network':page==='home'?'home':/saved|zine/.test(page)?'saved':/profile|about|preferences|sources/.test(page)?'profile':'library'
  const links=(phone)=>['home','library','network','saved','profile'].map((key,i)=>A(key,icon(i===2?'map':key)+['首頁',phone?'探索':'探索車站',phone?'地圖':'文化地圖',phone?'收藏':'收藏館','我的'][i],current===key?'active':'')).join('')
- $('header').innerHTML=A('home','<img class=portal src="mystery-stop.svg" alt=""><b>站台盲盒課堂<span>MTR Mystery Stop</span></b>','brand')+'<nav>'+links(false)+'</nav><button type=button data-language>EN</button>'+A('draw',icon('box')+'開啟盲盒','ticket')+'<div class=dock>'+links(true)+'</div>'
- $('footer').innerHTML='<em>站台盲盒課堂　/　獨立文化學習計劃</em>'+A('about','關於計劃')+A('preferences','閱讀設定')+A('photos','車站影像館')+A('sources','研究與署名')
+ $('header').innerHTML=A('home','<img class=portal src="mystery-stop.svg" alt=""><strong class="wordmark" translate="no">站間<small>Between Stops</small></strong>','brand')+'<nav>'+links(false)+'</nav><button type=button data-language>EN</button>'+A('draw',icon('box')+'開啟盲盒','ticket')+'<div class=dock>'+links(true)+'</div>'
+ $('footer').innerHTML='<em>站間　/　獨立文化學習計劃</em>'+A('about','關於計劃')+A('preferences','閱讀設定')+A('photos','車站影像館')+A('sources','研究與署名')
  document.body.dataset.page=page.split('-')[0]
  document.title=({home:'首頁',library:'探索車站',saved:'我的收藏',trip:'探索設定',network:'文化地圖',zine:'City Zine'})[page]||'香港車站故事'
- document.title+=' ｜ 站台盲盒課堂'
+ document.title+=' ｜ 站間'
 }
 const photoURL=r=>lensPhotos(r.n)[pictureIndices(r)[0]].src
 const photoby=p=>ext(esc(p.page),esc(p.author)+(p.id==='IMG49-04'?'（CC BY-SA 4.0許可）':''))+'　'+ext(esc(p.cc),esc(p.license))
