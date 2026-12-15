@@ -22,7 +22,7 @@ function photoEssay(r){
  const story=r.id==='V17-007'?'李慧嫻以六件陶瓷人物雕塑記錄香港人的日常動作。《行人、閒人》讓路過的乘客，從陌生人的姿勢認出自己的生活。':r.story.replace('V8已轉錄2025年研究的','2025年研究記錄的').replace('；','。').replace('：','，')
  return '<section class="photoEssay'+(indices.length===2?(r.id==='V17-003'?' double portraitPair':' double'):'')+'"><div class=photoPlates>'+panels+'</div>'+
  '<div class=photoTools>'+tools+'<details><summary>攝影與出處</summary><div class=byline>'+credits+'</div></details></div>'+
- '<div class=provenance><small>設計故事　／　'+(r.id==='V17-005'?'車站設計的緣由':label(r))+'</small><p>'+esc(story)+'</p></div>'+
+ '<div class=provenance data-lesson="'+r.id+'"><small>設計故事　／　'+(r.id==='V17-005'?'車站設計的緣由':label(r))+'</small><p>'+esc(story)+'</p></div>'+
  '<div class=closeRead><small>看圖解讀</small><p>'+esc(essays[r.id][1])+'</p></div>'+
  '<div class=visualNote>'+(t.refOnly?solarPanel(r):'<small>'+(t.scope&&t.scope!=='實拍觀察'?esc(t.scope):'相中所見')+'</small><p>'+esc(t.seen)+'</p>')+'</div></section>'+engineNotes(r)+(r.id==='V17-005'?suwDesign():'')
 }

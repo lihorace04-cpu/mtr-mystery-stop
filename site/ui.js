@@ -16,7 +16,7 @@ function icon(key){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="non
 function shell(){
  const current=page==='network'?'network':page==='home'?'home':/saved|zine/.test(page)?'saved':/profile|about|preferences|sources/.test(page)?'profile':'library'
  const links=(phone)=>['home','library','network','saved','profile'].map((key,i)=>A(key,icon(i===2?'map':key)+['首頁',phone?'探索':'探索車站',phone?'地圖':'文化地圖',phone?'收藏':'收藏館','我的'][i],current===key?'active':'')).join('')
- $('header').innerHTML=A('home','<img class=portal src="mystery-stop.svg" alt=""><b>站台盲盒課堂<span>MTR Mystery Stop</span></b>','brand')+'<nav>'+links(false)+'</nav>'+A('draw',icon('box')+'開啟盲盒','ticket')+'<div class=dock>'+links(true)+'</div>'
+ $('header').innerHTML=A('home','<img class=portal src="mystery-stop.svg" alt=""><b>站台盲盒課堂<span>MTR Mystery Stop</span></b>','brand')+'<nav>'+links(false)+'</nav><button type=button data-language>EN</button>'+A('draw',icon('box')+'開啟盲盒','ticket')+'<div class=dock>'+links(true)+'</div>'
  $('footer').innerHTML='<em>站台盲盒課堂　/　獨立文化學習計劃</em>'+A('about','關於計劃')+A('preferences','閱讀設定')+A('photos','車站影像館')+A('sources','研究與署名')
  document.body.dataset.page=page.split('-')[0]
  document.title=({home:'首頁',library:'探索車站',saved:'我的收藏',trip:'探索設定',network:'文化地圖',zine:'City Zine'})[page]||'香港車站故事'
@@ -83,6 +83,7 @@ function front(){
  (sess&&studio[sess.id]?A('explore','繼續上次探索　→','resume'):'')+(last?A('read-'+last.id,'繼續閱讀　'+last.n+' · '+last.title,'resume'):'')+
  '<div class=row><h2>你走過，卻未必看過</h2>'+A('library','看全部 98 站　→')+'</div><section class=cards>'+['油麻地','何文田','宋皇臺'].map(card).join('')+'</section><div class=photoIntro>'+A('newphotos','跟着相片讀香港 →')+'　'+A('photos','打開車站影像館　/　'+frameCount+' 張實拍 →')+'</div><section class=feature>'+img(0)+'<div><small>中環　 /　 2014 — 2024</small><h2>上環以後</h2><p>同一個月台，十年前的終點站是哪裏？</p>'+A('box','翻開歷史相片特輯')+'</div></section>'+topicsBlock()
  openReel()
+ stationPoster()
 }
 function topicsBlock(){
  return '<h2>跨站文化專題</h2>'+themes.map(([title,ns,objects,question],i)=>'<details class=chapter><summary>'+title+'　＋</summary><p>'+objects+'。'+question+'</p><div class=cards>'+ns.split('／').filter(n=>atlas[n]).map(card).join('')+'</div><em>V69 三站文化比較　/　僅供對讀，並非行程</em></details>').join('')
@@ -104,6 +105,12 @@ function listView(map=false){
  let lens=map&&returnTo==='network'?recentLens:'全部'
  let sel=(a,k)=>'<select aria-label="'+a[0]+'">'+a.map((s,i)=>'<option value="'+(i?s:'')+'">'+s+'</option>').join('')+'</select>'
  main.innerHTML='<div class=row><h1>'+ (map?'探索地圖':'探索車站')+'</h1>'+A(map?'library':'network',icon(map?'book':'map')+(map?'切換圖鑑':'探索地圖'),'ticket')+'</div><div class="filters"><input type=search aria-label="搜尋" placeholder="站名、故事、課堂編號">'+[ ['所有路綫',...lineList],tracks,['案頭證據','A 級','B 級','C 級'],['收藏狀態','已收藏','未收藏'],['排序','按站名','按課堂編號'],['所有閱讀方式','相片探索','新增實拍','原理示意']].map(sel).join('')+'</div><div id=matches></div>'
+ if (!map) {
+  const opener = main.querySelector('.row')
+  opener.classList.add('archiveScene')
+  opener.insertAdjacentHTML('afterbegin','<img src="old.webp" alt="2014 年中環站，乘客在月台候車">')
+  opener.insertAdjacentHTML('beforeend','<a class="memory" href="#compare"><small>中環站　／　2014</small><span>那年，上環還是終點。 ↗</span></a>')
+ }
  $('.filters').insertAdjacentHTML('beforeend',B('adjust','篩選 ＋','ticket'))
  $('#adjust').setAttribute('aria-expanded','false')
  $('#adjust').onclick=()=>{let isOpen=$('.filters').classList.toggle('expanded');$('#adjust').setAttribute('aria-expanded',String(isOpen));$('#adjust').textContent=isOpen?'收起 －':'篩選 ＋'}
@@ -112,7 +119,7 @@ function listView(map=false){
  if(!$('.filters').classList.contains('expanded'))$('#adjust').textContent='篩選 '+(filters.slice(1).filter(Boolean).length||'＋')
  let [q,l,k,g,h,o,m]=filters;let matched={},lessons={},added=m==='新增實拍'&&!map
  let pool=[];let names=stationNames.filter(n=>atlas[n].lessons.filter(id=>{
- let r=catalog[id];let match=[r.n,r.en,r.title,r.story,r.id,r.material,r.location,...essays[r.id],studyFor(r).title,studyFor(r).seen,studio[id]?.[1]].join(' ').toLowerCase().includes(q.toLowerCase().trim())&&(!l||r.lines.split('、').includes(l))&&(!k||r.track.includes(k[0]))&&(!g||r.grade===g[0])&&(!h||!!savedStation(n)===(h==='已收藏'));match=match&&themed(r,lens)&&(!m||(m==='新增實拍'?studyFor(r).edition===3:(studyFor(r).refOnly?stylesOfStudy[studyFor(r).mode]:'相片探索')===m));if(match){matched[n]??=r;(lessons[n]??=[]).push(r)}if(match&&eligible(r)&&!studyFor(r).refOnly)pool.push(r);return match}).length)
+ let r=catalog[id];let match=[r.n,r.en,editedCopy[lessonName(r)],englishCopy[r.story],r.title,r.story,r.id,r.material,r.location,...essays[r.id],studyFor(r).title,studyFor(r).seen,studio[id]?.[1]].join(' ').toLowerCase().includes(q.toLowerCase().trim())&&(!l||r.lines.split('、').includes(l))&&(!k||r.track.includes(k[0]))&&(!g||r.grade===g[0])&&(!h||!!savedStation(n)===(h==='已收藏'));match=match&&themed(r,lens)&&(!m||(m==='新增實拍'?studyFor(r).edition===3:(studyFor(r).refOnly?stylesOfStudy[studyFor(r).mode]:'相片探索')===m));if(match){matched[n]??=r;(lessons[n]??=[]).push(r)}if(match&&eligible(r)&&!studyFor(r).refOnly)pool.push(r);return match}).length)
  if(o)names.sort((a,b)=>o==='按站名'?a.localeCompare(b,'zh-HK'):primary(a).id.localeCompare(primary(b).id))
  $('#matches').innerHTML='<div class=bar><span aria-live=polite>'+names.length+' 站　/　'+(map?'文化地圖':added?Object.values(lessons).flat().length+' 堂新增實拍課':'實地開放 0 站')+'</span>'+B('reset','重設篩選')+'</div>'+(names.length?(map?'<div id=mapHost></div>':'<div class=cards>'+names.flatMap(n=>(added?lessons[n]:[matched[n]]).map(r=>card(n,r,added))).join('')+'</div>'):'<p>沒有符合條件的站。試試其他主題，或先在課堂收藏一站。</p>')
  if(!map&&pool.length){
@@ -145,4 +152,3 @@ function colourStudy(r){
  if(!/S\d{4}-/.test(r.story))return ''
  return '<section class=info><small>站色手冊　/　NCS</small><h2>相同色相，一樣深淺嗎？</h2><p>比較文獻記錄的數字，再讀各站案例。相片的光源、曝光及白平衡各異，不能用來代替實測色票。</p>'+all.filter(x=>/S\d{4}-/.test(x.story)).map(x=>A('station-'+x.id,x.n+'　'+x.story.match(/S\d{4}-[0-9A-Z]+/)[0],'item chapter')).join('')+'</section>'
 }
-

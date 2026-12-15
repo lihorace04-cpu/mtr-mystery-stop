@@ -9,7 +9,19 @@ function openReel(){
  function paint(i,focus){
   reelIndex=(i+stories.length)%stories.length
   const [id,title,copy,name]=stories[reelIndex],r=catalog[id],j=pictureIndices(r)[0],p=frames[r.n][j]
-  el.innerHTML='<div class=still><button class=illustrated data-frame="'+r.n+'" data-lesson="'+id+'" data-number="'+j+'" aria-label="放大相片"><img src="'+p.src+'" alt="'+esc(p.title)+'"><span>'+r.n+'站　/　'+p.year+'　⤢</span></button></div><div class=leadText><small>下一站，一個未被發現的設計故事</small><h1>'+title+'</h1><p>'+copy+'</p><div class=leadActions>'+A('draw',icon('box')+'抽一個未知車站','cta')+A('trip','按我的行程抽站 →')+'</div><div class=readFilm>'+A('read-'+id,'讀'+name+' ↗')+'</div></div><div class=reelNav>'+B('rewind','←')+B('forward','→')+'<i></i><b>0'+(reelIndex+1)+'</b></div>'
+  el.classList.add('spread')
+  el.innerHTML = `
+   <button class="printFrame" data-frame="${r.n}" data-lesson="${id}" data-number="${j}" aria-label="放大相片">
+    <img src="${p.src}" alt="${esc(p.title)}"><span>${r.n}站　／　${p.year}　⤢</span>
+   </button>
+   <div class="printCopy" aria-live="polite">
+    <small>車站故事　／　${r.n}</small>
+    <h2>${title}</h2><p>${copy}</p>
+    ${A('read-'+id,'讀'+name+' ↗')}
+   </div>
+   <div class="printControls">
+    ${B('rewind','←')}<b>0${reelIndex+1} / 03</b>${B('forward','→')}
+   </div>`
   el.dataset.scene = String(reelIndex)
   const cuts=document.createElement('div')
   cuts.className='cuts'
@@ -78,6 +90,7 @@ function departure(route=null){
   $('.drawFoot span').textContent='從所選的 '+names.length+' 站抽取 · 線上閱讀'
  }
  const stub=$('#stubText')
+ $('#pass').dataset.lesson=r.id
  const clue = step
  const detail = document.createElement('div')
  detail.className = 'filmDetail'

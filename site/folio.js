@@ -8,7 +8,7 @@ function mapThemes(repaint,lens){
  const count=stationNames.filter(savedStation).length
  $('.filters').insertAdjacentHTML('beforebegin','<section class=culture><small>文化地圖　 /　 已收藏 '+count+' 站</small><div>'+Object.keys(lenses).map((t,i)=>'<button aria-pressed="'+(t===lens)+'">'+t+'</button>').join('')+'</div><p>● 已收藏　 ○ 待探索　 ·　 印記只記錄線上收藏</p></section>')
  const buttons=[...document.querySelectorAll('.culture button')]
- buttons.forEach(b=>b.onclick=()=>{buttons.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));repaint(b.textContent)})
+ buttons.forEach((b,index)=>b.onclick=()=>{buttons.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));repaint(Object.keys(lenses)[index])})
 }
 function relatedStops(r){
  const g=comparisons.find(c=>c.ids.includes(r.id))

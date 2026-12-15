@@ -1,0 +1,44 @@
+header [data-language]{min-width:44px;min-height:44px;justify-content:center;color:#fff4dd;font:600 15px Georgia,serif;letter-spacing:.05em;border-bottom:2px solid #dab178}
+header [data-language]:hover{color:#ffcf7e}
+html:lang(en) body{font-family:Arial,sans-serif;line-height:1.6}
+html:lang(en) body :is(h1,h2,h3,.caption strong,.brand,.cta,.tearTicket){font-family:Georgia,serif;letter-spacing:0}
+html:lang(en) .coverType p,html:lang(en) .brand b span,html:lang(en) .railTicket h2+b{display:none}
+html:lang(en) body:has(#reel.spread) header .brand b{font:700 21px/1.1 Georgia;max-width:165px;letter-spacing:0}
+html:lang(en) .coverType h1{line-height:1.05;letter-spacing:-.025em}
+html:lang(en) .tearTicket{font-size:20px}
+html:lang(en) .scopePanel label{grid-template-columns:4em 1fr 4em}
+html:lang(en) .caption strong{font-size:clamp(22px,2.15vw,36px)}
+html:lang(en) .cards .caption em{display:none}
+html:lang(en) .reader .storyTitle h1{font-size:clamp(30px,3.45vw,54px)}
+html:lang(en) .filters select{min-width:0}
+html:lang(en) .pin span{font:600 11px Arial;white-space:nowrap}
+html:lang(en) main{overflow-wrap:anywhere}
+html:lang(en) .scopeWindow,html:lang(en) .scopePanel{min-width:0}
+html:lang(en) header nav{gap:2vw}
+html:lang(en) header nav a{letter-spacing:0}
+@media(max-width:1050px){
+ header{gap:8px}
+ header [data-language]{margin-left:auto}
+ html:lang(en) header .brand b,html:lang(en) body:has(#reel.spread) header .brand b{font-size:16px;width:106px}
+ html:lang(en) .themes{grid-template-columns:1fr 1fr}
+ html:lang(en) .themes button{font-size:14px}
+}
+@media(max-width:850px){
+ html:lang(en) header>.ticket{font-size:13px;padding:6px 9px;letter-spacing:0}
+ html:lang(en) header .dock a{padding-inline:5px}
+ html:lang(en) .coverType h1{font-size:clamp(37px,11vw,68px)}
+ html:lang(en) .tearTicket{font-size:17px;gap:9px}
+ html:lang(en) .archiveScene .ticket{font-size:13px;padding-inline:6px}
+ html:lang(en) .archiveScene .memory{font-size:14px;flex-wrap:wrap;gap:4px}
+ html:lang(en) .reader .lessonNav{font-size:14px}
+ html:lang(en) .routeSetup label{font-size:14px}
+ html:lang(en) .reader .printCopy h2{font-size:26px}
+}
+@media(max-width:380px){
+ header .brand .portal,header>.ticket svg{display:none}
+ header>.ticket{white-space:nowrap}
+ html:lang(en) .tearTicket svg{width:22px}
+}
+@media print{[data-language]{display:none}}
+html:lang(en) #stubText h2 em{display:none} html:lang(en) header .brand b{letter-spacing:0} html:lang(en) .reader .studioBlock .scopePanel h2{font-size:clamp(23px,2.2vw,33px)}
+html:lang(en) header .brand b{line-height:1.04} html:lang(en) .stub #againDraw{margin-left:0;display:flex} html:lang(en) .reader .scopePanel{overflow-wrap:anywhere} html:lang(en) .reader .scopeTabs button{line-height:1.35} html:lang(en) .reader .lessonNav b{font-size:15px}
