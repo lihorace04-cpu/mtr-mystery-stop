@@ -1,0 +1,83 @@
+/* Photo essays, with captions kept outside the image */
+.reader,.missionStudy{color:var(--ink);text-align:left}
+.lessonNav,.photoTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lessonNav{justify-content:space-between;padding-bottom:5px;border-bottom:1px solid var(--line);font-size:16px}
+.lessonNav b{color:var(--pine)}
+.reader h1,.missionStudy h1{font-size:clamp(32px,3.45vw,56px);line-height:1.28;letter-spacing:.005em;text-wrap:balance;margin:22px 0 28px}
+.photoEssay{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:'pics story' 'pics read' 'tools note';column-gap:clamp(28px,4vw,68px);align-items:start;margin-bottom:28px}
+.photoPlates{grid-area:pics;min-width:0}
+.photoEssay.double{grid-template-columns:1fr 1fr;grid-template-areas:'pics pics' 'tools tools' 'story read' 'note note';column-gap:4%}
+.double .photoPlates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.photoPlates figure{margin:0;min-width:0}
+.photoPlates .fullFrame{display:block;position:relative;cursor:zoom-in;width:fit-content;max-width:100%;margin:auto;overflow:hidden;border-radius:9px;padding:0}
+.photoPlates .fullFrame img,.mission .photoPlates .fullFrame img{display:block;max-height:60vh;max-width:100%;width:auto;height:auto;margin:auto;object-fit:contain;aspect-ratio:auto;border-radius:0}
+.double .fullFrame img,.mission .double .fullFrame img{max-height:46vh}
+.fullFrame span{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;border-radius:50%;background:#fbf3df;color:#103e35;font:22px/1 Georgia;width:38px;height:38px;box-shadow:0 1px 5px #0004}
+.detailRing{display:none;position:absolute;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #ffe897;box-shadow:0 0 0 2px #183829,0 0 0 999px #071d2424;pointer-events:none}
+.marked .detailRing{display:block}
+.photoPlates.mono img{filter:grayscale(1)}
+.photoPlates figcaption{font-size:15px;line-height:1.55;color:#26483f;margin:9px 0 3px}
+.photoPlates figcaption b{font:bold 16px Georgia;color:#a13920}
+.photoTools{grid-area:tools;gap:4px 20px;border-top:1px solid var(--line);margin:8px 0 18px}
+.photoTools .inkTool,.photoTools summary{color:var(--pine);font-size:15px;min-height:44px;font-weight:700;cursor:pointer}
+.photoTools summary{display:list-item;line-height:44px}
+.photoTools details{margin:0 0 0 auto;padding:0;border:0;background:none}
+.photoTools details[open]{flex-basis:100%}
+.inkTool[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px}
+.provenance{grid-area:story}.closeRead{grid-area:read}.visualNote{grid-area:note}
+.photoEssay>div{min-width:0}
+.photoEssay small,.fieldNotes small,.pairFurther small{font-size:15px;color:#963519;letter-spacing:.085em;font-weight:700}
+.photoEssay p,.fieldNotes p,.missionStudy .photoEssay p{font-size:clamp(18px,1.35vw,21px);line-height:1.87;margin:7px 0 20px}
+.visualNote{border-left:3px solid #bf8850;padding:0 0 0 16px;margin-top:6px}
+.visualNote p,.missionStudy .visualNote p{font-size:16px;line-height:1.75;margin:4px 0;color:#26483f}
+.visualNote:has(.sunPanel){padding:0;border:0}
+.sibling{color:var(--pine);font-weight:bold;padding:12px 0;border-bottom:1px solid var(--pine)}
+.fieldNotes{display:grid;grid-template-columns:1fr 1fr;gap:5%;border-top:2px solid var(--pine);padding-top:32px;margin:36px 0}
+.fieldNotes h2{font-size:clamp(24px,2.25vw,38px);line-height:1.5;margin:14px 0}
+.writing label,.missionStudy label{display:block;margin:0 0 9px;font-weight:bold}
+.writing textarea,.missionStudy textarea{width:100%;margin:0 0 14px;font-size:17px}
+.pref0 .photoEssay p{font-size:22px}
+.pref2 .photoEssay :is(p,figcaption,small){color:#0f241e}
+.reader :focus-visible,.missionStudy :focus-visible{outline:3px solid #a43c21;outline-offset:4px}
+@media(max-width:900px){
+ .photoEssay,.photoEssay.double{display:flex;flex-direction:column;gap:0;align-items:stretch}
+ .photoPlates{order:1}.provenance{order:2}.closeRead{order:4}.visualNote{order:5}.photoTools{order:6}
+ .photoPlates figcaption{font-size:14px;margin:7px 0 14px}
+ .double .photoPlates{gap:12px}
+ .photoTools{margin:18px 0 0;gap:0 14px}
+ .photoEssay .photoTools :is(summary,button){font-size:14px}
+ .photoEssay p,.fieldNotes p,.missionStudy .photoEssay p{font-size:17px;line-height:1.8;margin:4px 0 15px}
+ .fieldNotes{display:block;padding-top:24px;margin-top:24px}.writing{margin-top:22px}
+ .reader h1,.missionStudy h1{font-size:clamp(26px,5.9vw,36px);margin:14px 0 16px}
+ .lessonNav,.lessonNav a{font-size:14px}
+ .photoPlates .fullFrame img,.mission .photoPlates .fullFrame img{max-height:42vh}
+}
+@media(max-width:600px){
+ .double .photoPlates{display:contents}
+ .double .photoPlates figure:first-child{order:1}
+ .double .photoPlates figure+figure{order:3;margin-top:6px}
+ .photoEssay .fullFrame span{height:33px;width:33px;font-size:19px}
+ .photoEssay small{font-size:14px}
+ .lessonNav{gap:5px}
+}
+
+
+.reader h1{margin-bottom:7px}
+.sitePlace{margin:0 0 20px;font-size:16px;line-height:1.6;color:#365348}
+@media(min-width:901px){
+ .photoEssay:not(.double),.photoEssay.double.portraitPair{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:'pics story' 'pics read' 'pics note' 'tools note';grid-template-rows:auto auto 1fr auto}
+ .photoEssay.double:not(.portraitPair){grid-template-areas:'pics pics' 'story read' 'note note' 'tools tools';grid-template-rows:auto auto auto auto}
+ .double:not(.portraitPair) .photoPlates{margin-bottom:20px}
+ .double:not(.portraitPair) .fullFrame img{max-height:41vh}
+ .double:not(.portraitPair) .photoTools{margin-top:24px}
+ .photoEssay .photoPlates figure{width:fit-content;max-width:100%;margin:0 auto}
+ .photoPlates figure figcaption{max-width:100%}
+ .photoEssay .photoTools{align-self:start}
+ .photoEssay .provenance,.photoEssay .closeRead{align-self:start}
+ .portraitPair .fullFrame img{max-height:56vh}
+}
+@media(max-width:900px){
+ .reader h1{margin-bottom:5px}
+ .sitePlace{font-size:14px;margin-bottom:13px}
+ .lessonNav{padding-bottom:0}
+}

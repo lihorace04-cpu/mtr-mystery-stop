@@ -1,0 +1,38 @@
+.workshop{margin:28px auto;display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;border-block:1px solid #afa48f;padding:26px 0}
+.workshop>div{min-width:0}
+.workshop h2{font-size:clamp(24px,2.1vw,36px);line-height:1.4;margin:8px 0 18px}
+.workshop p{margin-bottom:0}
+.workArt{border-radius:9px;background:#123d36 url(assets/grain.png);color:#fff5dd;padding:5%;overflow:hidden}
+.workArt .detail{width:100%;margin:0 0 15px}
+.workArt strong{font:700 32px Georgia;color:#ffd994}
+.workArt svg{width:100%;height:auto}
+.workArt small,.workArt a{color:#fbdea1;font-size:14px}
+.workArt i{display:block;height:9px;background:#f7c373;margin-bottom:14px}
+.pickStage{display:flex;gap:7px;flex-wrap:wrap}
+.pickStage button{border:1px solid #687b6d;border-radius:25px;font-size:15px;padding:6px 14px}
+.pickStage button[aria-pressed=true]{color:#fff7df;background:var(--pine)}
+.reader .sitePlace{display:flex;align-items:center;gap:10px}
+.reader .sitePlace:before{content:'';border-radius:50%;width:9px;height:9px;background:var(--accent);box-shadow:0 0 0 3px #bb5d3722}
+main .storycard{border-radius:7px}
+.storycard .caption span{line-height:1.35}
+body:not(.pref1) .storycard img{transition:transform .45s ease-out}
+@media(hover:hover){.storycard:hover img{transform:scale(1.04)}}
+#kept{color:var(--pine);font-size:15px}
+main button:focus-visible,main a:focus-visible{outline-offset:3px}
+@media(max-width:850px){
+ .workshop{display:block;padding:16px 0}.workArt{margin-bottom:16px}.workshop .pickStage button{font-size:14px;padding:5px 10px}
+ header .dock a{padding:3px 0;flex:1;min-width:0;position:relative}
+ header .dock a.active:before{position:absolute;content:'';top:-6px;height:3px;width:32px;background:var(--vermilion)}
+ html{scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ .reader .sitePlace:before{flex:none;margin-left:3px}
+ .studioBlock .scopeWindow{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.storycard:hover img{transform:none!important}}
+
+@media screen{#mapHost #spot>a.cta{display:inline-flex;min-height:48px}}
+
+.studioBlock.paired{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:3%}
+.paired #scopeImage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-items:center}
+.paired #scopeImage button{position:relative}
+.paired #scopeImage b{position:absolute;top:5px;left:5px;background:#132b26e8;color:#fff3d7;font:700 14px Georgia;padding:4px}
+@media(max-width:850px){.paired .scopeWindow{max-width:none}.studioBlock.paired{gap:10px}}

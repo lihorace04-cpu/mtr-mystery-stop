@@ -1,0 +1,21 @@
+.studioBlock,.tilesLab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;padding:3.5%;margin:26px auto;background:#103e35 url(assets/grain.png);color:#fff6e2;align-items:center;border-radius:10px;scroll-margin-top:12px}
+.scopeWindow{min-width:0}
+#scopeImage button{width:100%;display:block;padding:0;overflow:hidden;cursor:zoom-in;background:#072b24;border-radius:5px}
+#scopeImage img{display:block;width:100%;height:auto;margin:auto}
+#scopeImage button:has(img[src*="IMG51-13"]),#scopeImage button:has(img[src*="IMG51-14"]),#scopeImage button:has(img[src*="IMG43-06"]){max-width:345px;margin:auto}
+#scopeCredit,.studioBlock #scopeHint{font-size:14px;color:#ecdec7;margin:10px 0}
+.studioBlock h2,.tilesLab h3{color:#fff5dc;margin:10px 0 18px;font-size:clamp(24px,2.5vw,38px);line-height:1.35}
+.studioBlock small,.tilesLab small,.studioBlock .link,.tilesLab .link{color:#ffd78a}
+.scopeTabs{display:flex;flex-wrap:wrap;gap:8px}
+.scopeTabs button{border-radius:23px;padding:6px 16px;border:1px solid #fff6de;color:#fff6de;font-size:16px}
+.scopeTabs button[aria-pressed=true]{color:#14382f;background:#ffdf9c;border-color:#ffdf9c}
+.scopePanel label{display:grid;grid-template-columns:5em minmax(0,1fr) 4em;align-items:center;color:#fff6de;background:none;border:0;padding:0;gap:7px;font-size:15px}
+.scopePanel output{text-align:right}
+.scopePanel input{margin:0;padding:0;border:0;min-height:44px;accent-color:#ffcf73;width:100%}
+.studioBlock :focus-visible,.tilesLab :focus-visible{outline:3px solid #ffdb83;outline-offset:2px}
+.tileBoard,.miniTiles{display:grid;grid-template-columns:repeat(7,1fr);width:min(100%,355px);gap:3px;background:#101817;padding:6px;margin:auto}
+.miniTiles{width:92px;margin:10px 0;gap:1px}
+.tileBoard button,.miniTiles i{padding:0;min-height:0;aspect-ratio:1;background:#354441;border-radius:2px}
+.tileBoard button[aria-pressed=true],.miniTiles .shine{background:linear-gradient(145deg,#fff9e7,#92a8aa 60%,#f1efe5)}
+@media(max-width:850px){.studioBlock,.tilesLab{display:flex;flex-direction:column;align-items:stretch;padding:17px;gap:12px}.scopeTabs button{font-size:14px;padding:5px 11px}.scopePanel label{grid-template-columns:4.3em minmax(0,1fr) 3.7em}.studioBlock p{font-size:16px}.tileBoard{gap:2px;padding:3px}.scopeWindow{max-width:430px;margin:auto}}
+@media print{.studioBlock,.tilesLab,#lookCloser{display:none}}

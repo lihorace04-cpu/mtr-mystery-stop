@@ -1,0 +1,58 @@
+.culture{margin:0 0 15px}.culture>div,.ticketActions,.issueNav,.pageTurn,.spine,.coverTop{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.culture button{border:1px solid #8a9487;border-radius:30px;padding:5px 15px;font-size:15px}
+.culture button[aria-pressed=true]{background:var(--pine);color:white}.culture p{font-size:14px;margin:7px 0}
+.culture small{display:block;margin-bottom:10px}
+.mapcanvas .collectedPin:not(:disabled):after{content:'✓';position:absolute;right:-5px;top:-6px;background:#a33720;color:white;border-radius:50%;font:bold 14px/20px sans-serif;width:20px;height:20px;box-shadow:0 0 0 2px white}
+.connection{border-top:1px dashed #bbad97;margin-top:16px;padding-top:14px}
+.connection .ticket{padding:4px 12px}.connection p{margin:6px 0 12px}
+.railTicket{display:grid;grid-template-columns:39% minmax(0,1fr);background:#fff8e9 url(assets/grain.png);border-radius:12px;overflow:hidden;margin:25px auto;max-width:1140px;box-shadow:0 6px 24px #35291317;border:1px solid #c6bba6;border-left:10px solid var(--inkline)}
+.railTicket[hidden]{display:none}
+.ticketPicture{padding:18px;align-self:center;min-width:0}
+.ticketCopy{position:relative;padding:28px 6%;border-left:2px dashed #c8b598;min-width:0;overflow-wrap:anywhere}
+.ticketCopy h2{font-size:42px;margin:9px 0 0;line-height:1.2}.ticketCopy h3{font-size:25px;margin:14px 0 5px}
+.ticketCopy p{margin:8px 0}.ticketCopy blockquote{border-left:3px solid var(--inkline);margin:14px 0;padding-left:14px}
+.railDate,.ticketActions>*{font-size:14px}
+.ticketActions{border-top:1px dashed #c8b598;margin-top:15px;padding-top:8px;gap:16px}
+.ticketActions button:last-child{margin-left:auto}.ticketActions .inkTool{color:#923019;font-weight:bold}
+.chop{border-radius:50%;width:86px;height:86px;display:inline-grid;place-items:center;align-content:center;transform:rotate(-12deg);color:#a33720;border:4px double;line-height:1.1;font:bold 23px Georgia}
+.chop small{font-size:11px;line-height:1.15}.ticketCopy .chop{float:right}
+.issueEdit,.issue{max-width:940px;width:100%;margin:18px auto;overflow-wrap:anywhere}
+.editOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.editOptions input,.editOptions select,#name{display:block;width:100%;margin-top:4px}
+#coverSample{max-width:410px;margin:22px auto}
+.issueCover,.endSheet{padding:5%;background:#103e35 url(assets/grain.png);color:#fff4da;border-top:12px solid var(--inkline);box-shadow:0 5px 22px #33261320}
+.issueCover h1,.endSheet h2{color:#fff4da;margin:24px 0 16px;font-size:clamp(32px,5vw,66px)}
+#coverSample h1{font-size:32px}
+.issueCover .plate{aspect-ratio:1.95;border-radius:0;margin-top:22px}
+.issueCover .plate img{width:100%;height:100%;object-fit:cover}
+.coverTop,.pageTurn,.issueNav{justify-content:space-between;font-size:15px;font-weight:bold}
+.spine{gap:16px}.spine span{border-bottom:5px solid var(--rail);padding:3px 0}
+.endSheet .chop{color:#ffcd83;margin:14px 10px 10px 0}.endSheet{min-height:50vh}
+.issueNav,.pageTurn{margin:10px 0}.pageTurn{position:sticky;bottom:0;background:var(--paper);padding:10px;z-index:3;border-top:1px solid var(--line)}
+.pageTurn button:disabled{opacity:.4}
+.issue .postcard{padding:5%}.issue .postcard h3{font-size:32px;margin:12px 0}
+@media screen{.pages .offPage{display:none!important}}
+@media(min-width:851px){.spreadView .postcard .shot{float:left;width:47%;margin-right:5%}.spreadView .postcard{display:flow-root}}
+@media(max-width:850px){.railTicket{display:block;border-left:0;border-top:8px solid var(--inkline)}.ticketCopy{border-left:0;border-top:2px dashed #c8b598;padding:20px}.ticketPicture{padding:12px}.ticketCopy .chop{width:68px;height:68px;font-size:18px}.ticketCopy h2{font-size:34px}.ticketCopy small{font-size:12px}.editOptions{grid-template-columns:1fr}.pageTurn{bottom:calc(66px + env(safe-area-inset-bottom))}.culture button{font-size:14px;padding:4px 10px}.ticketActions{gap:10px}}
+@media print{.issueNav,.pageTurn{display:none!important}.pages>section{break-before:page;box-shadow:none;margin:0}.pages>section:first-child{break-before:auto}.issue .postcard{font-size:12pt;line-height:1.5;break-inside:auto}.issue .postcard a{display:block;overflow-wrap:anywhere}.issueCover,.endSheet{min-height:230mm}.pages .offPage{display:block}}
+
+.firstIssue{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:4%;background:#103e35 url(assets/grain.png);border-radius:12px;margin:18px 0;color:#fff4dc}
+.firstIssue h2{color:#fff4dc;margin:12px 0}
+.firstIssue .cta{background:#ffd780;color:#16372e;font-size:17px}
+.inkReading{padding:10px 15px;border-left:3px solid #ba7638}
+.railTicket .plate img,.pages .plate img,#coverSample .plate img{object-position:center 57%}
+.railTicket .plate:has(img[src*="IMG51-13"]),.postcard .plate:has(img[src*="IMG51-13"]){aspect-ratio:1.32}
+.railTicket .plate img[src*="IMG51-13"],.pages .plate img[src*="IMG51-13"],#coverSample .plate img[src*="IMG51-13"]{object-position:center 83%}
+.railTicket .plate span,.issueCover .plate span{display:none}
+@media(max-width:850px){.firstIssue{grid-template-columns:1fr;padding:20px;gap:20px}.firstIssue .storycard{min-height:178px}.firstIssue .cta{width:100%}}
+
+.firstIssue small{color:#ffda94}
+@media print{
+.issue .pages .postcard{padding:5mm;margin:0;line-height:1.35;font-size:10.5pt}
+.issue .pages .postcard p{margin:2mm 0;line-height:1.45;font-size:10.5pt}
+.issue .pages .postcard h3{font-size:18pt;margin:3mm 0}
+.issue .pages .postcard .shot{max-width:120mm;margin:auto}
+.issue .pages .postcard .plate{aspect-ratio:2.2}
+.issue .pages .postcard a{min-height:0;line-height:1.25;font-size:9pt}
+.issue .pages .postcard a[href^=http]::after{font-size:7pt}
+}

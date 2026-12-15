@@ -1,0 +1,43 @@
+header .portal{width:51px;height:51px}
+header .brand b{letter-spacing:.05em}
+header .brand b span{margin-top:5px;letter-spacing:.12em}
+@media screen{
+#reel{--night:#081613;position:relative;width:100vw;margin-left:calc(50% - 50vw);border-radius:0;background:var(--night);min-height:clamp(640px,49vw,850px);align-items:flex-end}
+body:has(#reel){overflow-x:clip}
+#reel .still{inset:0 0 0 18%}
+#reel .still img{object-position:center 56%}
+#reel .still button:after{background:linear-gradient(90deg,var(--night),#081613bd 13%,transparent 49%),linear-gradient(0deg,#040f0ef5,transparent 44%)}
+#reel .still span{top:5%;bottom:auto;right:5vw;background:#081613b5;letter-spacing:.09em}
+#reel .leadText{width:51%;padding:64px 0 130px max(5vw,50vw - 715px)}
+#reel .leadText small{color:#fada9c;letter-spacing:.18em}
+#reel .leadText small:before{width:40px;height:2px;border-radius:0;vertical-align:middle}
+#reel h1{font-size:clamp(52px,5.25vw,94px);color:#fffaee;line-height:1.26;margin:24px 0;letter-spacing:.035em;text-shadow:0 2px 22px #04100e66}
+#reel .leadText p{max-width:21em;font-size:18px;text-shadow:0 1px 5px #000}
+#reel .leadActions{gap:20px}
+#reel .readFilm{margin-top:8px}
+#reel .reelNav{bottom:34px;left:max(5vw,50vw - 715px)}
+#reel .cuts{display:flex;gap:12px;position:absolute;right:5vw;bottom:30px}
+#reel .cuts button{width:clamp(105px,10vw,180px);aspect-ratio:1.88;position:relative;overflow:hidden;border-radius:3px;border:1px solid #fff6;color:white}
+.cuts img{width:100%;height:100%;object-fit:cover;opacity:.65}
+.cuts span{position:absolute;inset:auto 0 0;text-align:left;padding:15px 9px 5px;background:linear-gradient(transparent,#041010ea);font:600 15px var(--serif);letter-spacing:.12em}
+#reel .cuts button[aria-pressed=true]{border:2px solid #ffdb97;color:#ffe1a9}
+.cuts :is([aria-pressed=true],:hover) img{opacity:1}
+@media(max-width:850px){
+header .portal{width:39px;height:39px}
+header .brand b span{letter-spacing:.09em}
+#reel{display:block;min-height:auto}
+#reel .still{inset:auto;height:clamp(274px,78vw,455px)}
+#reel .still button:after{background:linear-gradient(0deg,var(--night),transparent 36%)}
+#reel .still span{top:16px}
+#reel .leadText{position:relative;width:100%;margin-top:-46px;padding:0 5% 18px}
+#reel h1{font-size:clamp(33px,9.6vw,52px);margin:10px 0}
+#reel .leadText p{font-size:16px;max-width:32em;margin-bottom:16px}
+#reel .leadActions{gap:0}
+#reel .readFilm{margin:0}
+#reel .cuts{position:relative;bottom:auto;right:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 5% 20px}
+#reel .cuts button{width:100%}
+#reel .reelNav{top:12px;bottom:auto;left:5%;right:auto}
+#reel .cuts span{font-size:13px}
+}
+@media(max-width:355px){header .portal{width:32px;height:32px}header .brand b{font-size:16px}header .brand b span{font-size:11px}}
+}

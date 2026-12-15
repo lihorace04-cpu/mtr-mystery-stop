@@ -1,0 +1,56 @@
+.routeBook{max-width:1190px;margin:auto}
+.routeTop,.extraTrip,.routeLine,.viaLine,.skipSaved{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.routeTop{border-bottom:1px solid var(--line);margin-bottom:26px}
+.routeLayout{display:grid;grid-template-columns:1fr 1.14fr;gap:6%;align-items:start}
+.routeSetup h1{font-size:clamp(31px,3.5vw,51px);margin:16px 0 10px;color:var(--pine)}
+.routeSetup p{margin:0 0 26px}
+.routeSetup label{min-width:0;flex:1;font-size:15px;font-weight:700;color:var(--pine)}
+.routeLine{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:end;gap:8px}
+.routeSetup select{width:100%;display:block;margin-top:5px;padding:10px 5px;border:1px solid #9b9786;background:#fffaf0;min-height:50px}
+.routeLine select{font:700 22px var(--serif)}
+#swap{background:var(--pine);border-radius:50%;justify-content:center;color:white;font-size:23px;margin-bottom:3px}
+.viaLine{margin-top:16px}
+.skipSaved{justify-content:start;gap:8px;min-height:48px;margin:6px 0}
+.skipSaved input{width:19px;height:19px;accent-color:var(--pine)}
+#routeReport{font-size:15px;color:var(--vermilion);font-weight:bold;padding:13px 0 10px;border-top:1px dashed #a6977d}
+#routeButtons a,#routeButtons button{width:100%;justify-content:center}
+.routeNote,#editor{color:#40554b;font-size:14px;margin-top:10px}
+#posters{display:flex;flex-direction:column;gap:10px}
+.routePrint{position:relative;isolation:isolate;display:flex;align-items:end;overflow:hidden;min-height:225px;border-radius:9px;padding:24px;color:white;background:var(--pine)}
+.routePrint img,.routePrint:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.routePrint:before{content:'';z-index:-1;background:linear-gradient(22deg,#041d19fa,#0b1c1aa3 42%,transparent 79%)}
+.routePrint:hover{color:#ffdc99}
+.routePrint strong{font:800 38px/1.35 var(--serif);display:block}
+.routePrint b{position:absolute;right:15px;top:15px;background:var(--paper);color:var(--pine);border-radius:50%;width:36px;height:36px;display:grid;place-items:center}
+#editor{font:700 18px/1.65 var(--serif);margin-top:16px;border-left:3px solid var(--vermilion);padding-left:15px}
+.extraTrip{margin:32px 0;padding:24px 0;border-block:1px solid var(--line)}
+.extraTrip h2{margin:6px 0}.extraTrip a{flex:none}
+.replan{color:white;margin-left:14px}
+@media(max-width:850px){
+.routeLayout{grid-template-columns:1fr;gap:22px}.routeTop{margin-bottom:8px}
+.routeSetup h1{margin:10px 0 5px}.routeSetup p{margin-bottom:14px;font-size:15px}
+#posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.routePrint{padding:14px 10px;min-height:193px;line-height:1.45;font-size:14px}
+.routePrint strong{font-size:26px}.routePrint small{font-size:11px;letter-spacing:0}.routePrint b{width:28px;height:28px;right:8px;top:8px}
+.extraTrip{align-items:start;flex-direction:column}.routeLine select{font-size:18px}
+.routeSetup select{min-height:45px}
+.routeSetup label{font-size:14px}.routeNote{font-size:13px}.skipSaved{margin:0}
+.viaLine{margin-top:10px;gap:10px}#editor{font-size:16px}
+}
+
+.routeSetup label{border:none;padding:0;background:none;margin:0}
+.routeSetup .skipSaved{margin:5px 0}
+.routeSetup select{padding-left:10px}
+.drawHeading+#pass{margin-top:18px}
+@media(max-width:850px){
+ .routeLayout{display:flex;flex-direction:column;gap:8px}
+ .routeSetup,.routeAlbum{display:contents}
+ .routeSetup h1{order:-4;margin:4px 0 0}.routeSetup>p{display:none}
+ #posters{order:-3;width:100%;grid-template-columns:repeat(auto-fit,minmax(28%,1fr))}
+ #editor{order:4;font-size:16px;margin:6px 0}
+ .routePrint{min-height:132px;padding:9px}.routePrint small{display:none}.routePrint strong{font-size:22px}.routePrint span{font-size:13px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .routeLine,.viaLine,.routeSetup .skipSaved,#routeButtons,#routeReport{width:100%;margin:0}
+ .routeSetup .skipSaved{min-height:36px}
+ #routeReport{padding:6px 0 0}
+ .routeNote{margin-top:0}
+}

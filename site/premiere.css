@@ -1,0 +1,36 @@
+#tracks{width:100%;margin:16px 0 0}
+.sortRide,.railList{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sortRide button{font-size:14px;padding:6px 11px;border-radius:30px;border:1px solid var(--line)}
+.sortRide button[aria-pressed=true]{background:var(--pine);color:white}
+.railList{border-block:1px dashed var(--line);margin:12px 0 6px;padding:7px 0;max-height:190px;overflow:auto}
+.railList button{font-size:15px;gap:5px;padding:0 5px}
+.railList button:before{content:'';display:block;border:4px solid var(--rail);background:white;width:8px;height:8px;border-radius:50%}
+.railList button[aria-pressed=false],.railList button:disabled{text-decoration:line-through;opacity:.6}
+.railList b{font-size:13px;border-bottom:3px solid currentColor;padding:0 5px}
+#tracks small{letter-spacing:0;font-weight:400;font-size:13px}
+.readFilm a{color:#ffe3ac;font-size:15px;margin-top:9px}
+.leadText{padding-top:30px}
+.leadText h1{margin:15px 0}
+.leadText .cta{border-radius:5px}
+#reel .leadText small:before{content:'';background:#ffd180;display:inline-block;height:8px;width:8px;border-radius:50%;margin-right:10px}
+#reel .still img{animation:sceneIn .7s ease-out}
+@keyframes sceneIn{from{opacity:.52;transform:scale(1.035)}}
+.journeyDots{display:flex;justify-content:space-between;background:linear-gradient(#e4bf75,#e4bf75) center/100% 2px no-repeat;margin:32px 0}
+.journeyDots i{background:var(--pine);border:2px solid #ffc969;width:16px;height:16px;border-radius:50%;animation:arrive .45s ease both}
+.journeyDots i:nth-child(2){animation-delay:.65s}.journeyDots i:nth-child(3){animation-delay:1.35s}.journeyDots i:nth-child(4){animation-delay:2s}
+@keyframes arrive{to{background:#ffd789;box-shadow:0 0 16px #ffc660}}
+.passing .windowPhoto img{transition:transform 3s ease;transform:scale(1.65)}
+.arrived #stubText{animation:sceneIn .65s ease both}
+@media(max-width:850px){.leadText{padding-top:0}.leadText h1{margin:8px 0}.leadActions{gap:0}.readFilm a{margin:0}.readFilm{display:inline-block}.reelNav{position:absolute;bottom:10px;left:auto;right:5%;margin:0}.reelNav i,.reelNav b{display:none}.sortRide button{font-size:13px;padding:4px 9px}}
+@media(prefers-reduced-motion:reduce){#reel .still img,.arrived #stubText{animation:none}}
+.pref1 #reel .still img,.pref1 .arrived #stubText{animation:none}
+
+.still{overflow:hidden}.soundSwitch{font-size:14px;color:var(--pine);border-bottom:1px solid var(--line)}
+@media(max-width:850px){
+.drawHeading>div{width:100%}
+.railList{max-height:123px;margin:5px 0;padding:1px 0}
+.railList b{font-size:12px}.railList button{font-size:14px}
+#tracks{margin-top:4px}
+#routeButtons{scroll-margin-bottom:100px}
+#routeButtons button{box-shadow:0 3px 9px #0002}
+}
