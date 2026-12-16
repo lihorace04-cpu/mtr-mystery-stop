@@ -19,10 +19,10 @@ function installStudio(r){
  const title=custom?.[0]||r.material.split('、')[0]+'　/　'+(tone?'從彩色讀到黑白':t.mode==='較'?'把兩個角度放在一起看':t.mode==='線'?'沿着畫面讀兩處細節':'從全景走近細節')
  const text=custom?.[3]||t.link.replace('揭曉後，','')
  const tools=$('.photoTools')
- tools.insertAdjacentHTML('afterbegin',B('lookCloser',title+' ↓','inkTool'))
+ tools.insertAdjacentHTML('afterbegin',B('lookCloser','設計觀察室 ↓','inkTool'))
  const block=document.createElement('section')
  block.className='studioBlock'
- block.innerHTML='<div class=scopeWindow><div id=scopeImage></div><div id=scopeCredit></div></div><div class=scopePanel><small>'+r.n+'　 /　 設計觀察室</small><h2 tabindex=-1>'+esc(title)+'</h2><div class=scopeTabs>'+t.steps.map((s,i)=>'<button aria-pressed="'+(!i)+'">'+esc(custom?.[i+1]||('細節 0'+(i+1)))+'</button>').join('')+'</div><p id=scopeHint aria-live=polite></p><label>觀看距離 <input type=range id=distance min=100 max=360 value=250 step=5><output id=scaleRead></output></label>'+(tone?'<label>色彩 <input id=chroma type=range min=0 max=100 value=100><output id=chromaRead></output></label>':'')+'<p>'+esc(text)+'</p>'+B('toNotes','寫下我的發現 ↓','link')+'</div>'
+ block.innerHTML='<div class=scopeWindow><div id=scopeImage></div><div id=scopeCredit></div></div><div class=scopePanel><small>'+r.n+'　 /　 設計觀察室</small><h2 tabindex=-1>'+esc(title)+'</h2><div class=scopeTabs>'+t.steps.map((s,i)=>'<button aria-pressed="'+(!i)+'">'+esc(custom?.[i+1]||('細節 0'+(i+1)))+'</button>').join('')+'</div><p id=scopeHint aria-live=polite></p><label>觀看距離 <input type=range id=distance min=100 max=360 value=250 step=5><output id=scaleRead></output></label>'+(tone?'<label>色彩 <input id=chroma type=range min=0 max=100 value=100><output id=chromaRead></output></label>':'')+'<details class=designAnswer><summary>讀懂這個設計</summary><p>'+esc(text)+'</p></details>'+B('toNotes','寫下我的發現 ↓','link')+'</div>'
  $('.photoEssay').after(block)
  
  const pair=t.steps.length===2
@@ -62,6 +62,7 @@ function installStudio(r){
  $('#toNotes').onclick=()=>$('#obs').focus()
  choose(0)
  moreStudy(r,block)
+ installExperiment(r,block,choose,zoom)
  if(r.id==='V18-002')tileActivity(block,r.id)
 }
 function tileActivity(block,id){
@@ -85,4 +86,141 @@ function tileActivity(block,id){
  $('#blankTiles').onclick=()=>{pattern=initial.map(()=>false);draw(true)}
  $('#restoreTiles').onclick=()=>{pattern=initial.slice();draw(true)}
  draw(false)
+}
+function installExperiment(r,block,choose,zoom){
+ const panel=block.querySelector('.scopePanel')
+ const controls=document.createElement('div')
+ controls.className='experiment'
+ const answer=panel.querySelector('.designAnswer')
+ answer.before(controls)
+ const feedback=document.createElement('p')
+ feedback.className='experimentResult'
+ feedback.setAttribute('aria-live','polite')
+ controls.after(feedback)
+ const distance=block.querySelector('#distance')
+ const colour=block.querySelector('#chroma')
+ function action(title,fn){
+  const button=document.createElement('button')
+  button.textContent=title
+  button.type='button'
+  button.onclick=fn
+  controls.append(button)
+ }
+ function range(title,initial,change){
+  const label=document.createElement('label')
+  label.textContent=title
+  const input=document.createElement('input')
+  input.type='range'
+  input.value=initial
+  const output=document.createElement('output')
+  output.value=initial+'%'
+  input.oninput=()=>{
+   output.value=input.value+'%'
+   change(Number(input.value))
+  }
+  label.append(input,output)
+  controls.append(label)
+ }
+ const pair=studyFor(r).steps.length===2
+ function explain(){
+  answer.open=true
+  feedback.textContent=''
+ }
+ if(r.id==='V17-012'){
+
+  action('掉頭看另一面',()=>{
+   const returning=panel.querySelector('.scopeTabs button').getAttribute('aria-pressed')==='true'
+   distance.value=100
+   choose(Number(returning))
+   feedback.textContent=returning?'回程讀到「福」。兩面橫板讓方向成為讀字的條件。':'去程看見竹。把「竹」和「福」用廣東話連讀，試着聽出祝福。'
+  })
+ }else if(r.id==='V20-003'||r.id==='V18-014'){
+  range('明暗對比',100,value=>{
+   block.querySelector('#scopeImage').style.filter='contrast('+value+'%)'
+   feedback.textContent=value<50?(r.id==='V20-003'?'亮邊和暗面愈接近，水花的立體感愈弱。這裏調整的是照片對比。':'當字和底色接近同一明度，站名便很難讀。試試恢復對比，再單獨移除色彩。'):'留意最亮和最暗的地方相隔多遠。'
+  })
+ }else if(pair){
+  action('從局部到並排',()=>{
+   distance.value=150
+   choose(2)
+   explain()
+  })
+ }else{
+  action('拉遠至全景',()=>{
+   distance.value=100
+   zoom()
+   explain()
+  })
+ }
+ if(colour){
+  action('只看明暗',()=>{
+   colour.value=0
+   zoom()
+   explain()
+  })
+ }
+ action('還原照片',()=>{
+  block.querySelector('#scopeImage').style.filter=''
+  const slider=controls.querySelector('input')
+  if(slider){slider.value=100;slider.nextElementSibling.value='100%'}
+  distance.value=100
+  if(colour)colour.value=100
+  choose(0)
+  feedback.textContent=''
+ })
+ if(r.id==='V20-004')photoPuzzle(block,r)
+ if(['V18-015','V19-004'].includes(r.id))platformYears(block)
+}
+
+function platformYears(block){
+ const section=document.createElement('section')
+ section.className='archiveWipe'
+ section.innerHTML='<h2>中環四號月台的方向牌</h2><p>拍攝角度不同，請比較終點站名。</p><div class="timeFrames"><div class="detail new"></div><div class="detail old"></div><i></i></div><label>2014<input type="range" aria-label="比較兩個年代" value="50">2024</label><p role="status"></p>'
+ block.after(section)
+ const slider=section.querySelector('input')
+ slider.setAttribute('aria-valuetext','2014 / 2024')
+ slider.oninput=()=>{
+  slider.setAttribute('aria-valuetext','2014 · '+slider.value+'% / 2024 · '+(100-slider.value)+'%')
+  section.style.setProperty('--edge',slider.value+'%')
+  section.querySelector('[role=status]').textContent=slider.value>65?'2014 年，西行終點是上環。':slider.value<35?'2024 年，西行終點是堅尼地城。':'西延改變了終點，乘客在同一個月台讀到新的方向。'
+ }
+ slider.oninput()
+}
+function photoPuzzle(block,r){
+ const section=document.createElement('section')
+ section.className='archiveWipe'
+ section.innerHTML='<h2>拼回油麻地的鳥籠</h2><p>點選兩格交換位置，沿鳥籠的線條接回照片。</p><div class="puzzleGrid"></div><button type="button">查看完整照片</button><p role="status"></p>'
+ block.after(section)
+ const board=section.querySelector('.puzzleGrid')
+ const reference=new Image()
+ reference.onload=()=>{board.style.aspectRatio=reference.naturalWidth+'/'+reference.naturalHeight}
+ reference.src=photoURL(r)
+ const order=[1,0,2,3,5,4,6,7,8]
+ let first=null
+ function paint(){
+  const solved=order.every((v,i)=>v===i)
+  Array.from(board.children).forEach((button,i)=>{
+   button.style.backgroundPosition=(order[i]%3*50)+'% '+Math.floor(order[i]/3)*50+'%'
+   button.setAttribute('aria-pressed',String(i===first))
+   button.setAttribute('aria-label',(i+1)+' / 9 · '+(order[i]+1))
+  })
+  section.querySelector('[role=status]').textContent=solved?'線條接起來，鳥籠便從小色塊中浮現。回到黑白對照，看看哪隻白鳥的輪廓更清晰。':''
+ }
+ order.forEach((v,i)=>{
+  const button=document.createElement('button')
+  button.style.backgroundImage='url("'+photoURL(r)+'")'
+  button.onclick=()=>{
+   if(first===null)first=i
+   else{
+    const previous=order[first]
+    order[first]=order[i]
+    order[i]=previous
+    first=null
+   }
+   paint()
+  }
+  board.append(button)
+ })
+ section.querySelector(':scope > button').onclick=()=>watchFrame(r.n,pictureIndices(r)[0],r.id)
+ paint()
 }

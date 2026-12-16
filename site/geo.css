@@ -17,3 +17,81 @@
 @media(max-width:850px){.mapgrid.geoGrid{display:block}.geoGrid #spot{margin-top:16px}#geoView{height:53svh;min-height:315px}}
 #geoView .leaflet-coast-pane svg{max-width:none;width:auto;height:auto} #geoView .leaflet-tile-pane{filter:saturate(.42) sepia(.18) opacity(.86)}
 #geoView .leaflet-tile-pane{filter:none}#geoView .leaflet-tile{max-width:none} #geoView .railDot span{text-shadow:0 0 4px white,1px 1px 1px white,-1px -1px 1px white,1px -1px white,-1px 1px white}
+body[data-page=network] main{width:96%;max-width:1660px;margin:0 auto;padding:14px 0 100px;display:grid;grid-template-columns:clamp(335px,30vw,435px) minmax(0,1fr);column-gap:16px;align-content:start}
+body[data-page=network] main>:is(.row,.filters,.culture),body[data-page=network] #matches>.bar,#spot{grid-column:1;min-width:0}
+body[data-page=network] main>.row{margin:0 0 10px}
+body[data-page=network] main>.row h1{font-size:23px;margin:0}
+body[data-page=network] main>.row a{padding:6px 12px;font-size:14px}
+body[data-page=network] :is(#matches,#mapHost,.geoGrid){display:contents}
+body[data-page=network] .culture{margin:0;padding:0;border:none}
+body[data-page=network] .culture>small,.culture>p{display:none}
+body[data-page=network] .culture>div{display:flex;flex-wrap:nowrap;overflow:auto;gap:6px;scrollbar-width:thin;padding:3px 0}
+body[data-page=network] .culture button{white-space:nowrap;flex:none;padding:6px 12px;font-size:14px;min-height:36px}
+body[data-page=network] .filters{margin:5px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+body[data-page=network] .filters input{grid-column:1;grid-row:1;height:44px;min-width:0;font-size:16px}
+body[data-page=network] #adjust{display:block;grid-area:1/2;padding:8px 12px;font-size:14px}
+body[data-page=network] .filters:not(.expanded) select{display:none}
+body[data-page=network] .filters.expanded select{display:block;min-width:0;grid-column:1/-1}
+body[data-page=network] #matches>.bar{font-size:13px;margin:0;min-height:36px}
+body[data-page=network] #reset{font-size:13px}
+#mapHost .geoGrid>div{grid-area:1/2/7/3;position:relative;align-self:start}
+#mapHost #geoView{height:calc(100dvh - 156px);min-height:480px;border-radius:12px;background:#add7e5}
+#mapHost .geoTools{position:absolute;top:5px;right:10px;gap:5px;margin:6px 0}
+#mapHost .geoTools button{background:#fffbef;color:#123d36;border-radius:7px;padding:7px 10px;font-size:13px;min-height:39px;box-shadow:0 2px 6px #172b2925}
+#mapHost .geoGrid>div>small{font-size:12px}
+#mapHost .info{grid-column:1/-1}
+#mapHost #spot{margin:6px 0;align-self:start;padding:14px;background:#fff9ec;border-top:4px solid var(--lineInk);border-radius:7px;box-shadow:0 4px 20px #3f311512;position:relative;top:auto}
+#spot .sheetGrip,#spot .mapStory,#spot .neighbours{display:flex;align-items:center;gap:10px;width:100%;color:#103833;background:transparent;text-decoration:none;padding:0;text-align:left}
+#spot .sheetGrip strong{font:700 24px Georgia,serif;white-space:nowrap}
+#spot .sheetGrip span{font-size:13px;line-height:1.3}
+#spot .sheetGrip b{margin-left:auto}
+#spot .lift b,#spot .sheetGrip[aria-expanded=true] b{transform:rotate(180deg)}
+#spot .mapStory{font-size:17px;font-weight:700;line-height:1.4;margin:10px 0}
+#spot .mapStory img{width:32%;height:86px;object-fit:cover;border-radius:4px}
+#spot .mapStory b{margin-left:auto}
+#spot .neighbours{justify-content:space-between}
+#spot .neighbours button{color:#16413b;background:transparent;font-size:14px;padding:8px 2px}
+#spot .sampleCode{margin:4px 0;font:13px Georgia}
+#mapHost.pigments .railDot i{width:20px;height:20px;border:2px solid white;box-shadow:0 0 0 1px #123b33}
+#mapHost.pigments .railDot[aria-pressed=true] i{box-shadow:0 0 0 3px #123b33}
+@media(min-width:851px){
+ #spot .sheetGrip{pointer-events:none}
+ #spot .sheetGrip b{display:none}
+ #spot .mapMore{max-height:235px;overflow:auto}
+ #spot .mapMore p{font-size:15px;margin:6px 0}
+}
+@media(max-width:850px){
+ body[data-page=network] main{display:flex;flex-direction:column;width:100%;padding:4px 0 95px}
+ body[data-page=network] main>.row{display:none}
+ body[data-page=network] main>.filters{order:-2;margin:4px 12px}
+ body[data-page=network] main>.culture{order:-1;margin:0 12px}
+ body[data-page=network] #matches>.bar{margin:0 12px}
+ #mapHost #geoView{height:calc(100dvh - 469px);min-height:315px;border:none;border-radius:0}
+ #mapHost .geoGrid>div>small{display:none}
+ #mapHost #spot{margin:0;padding:9px 16px;border-radius:0}
+ #spot:not(.lift) .mapMore{display:none}
+ #spot .mapStory img{height:58px;width:85px}
+ #spot .mapStory{margin:5px 0;font-size:16px}
+ #spot .sheetGrip{touch-action:none;min-height:32px}
+ #spot .sheetGrip strong{font-size:20px}
+ #mapHost #spot.lift{position:fixed;z-index:1100;bottom:68px;left:0;right:0;max-height:68dvh;overflow:auto;border-radius:18px 18px 0 0}
+ #spot .sheetGrip{position:sticky;top:-9px;background:#fff9ec;z-index:1}
+ #mapHost .geoTools button{font-size:12px;padding:6px}
+ #mapHost .info{margin:15px}
+}
+body[data-page=network] #mapHost.wide{display:block;position:fixed;inset:0;background:#faf3e5;z-index:4000;overflow:auto}
+#mapHost.wide #geoView{height:100dvh;border-radius:0;min-height:0}
+#mapHost.wide #spot{position:absolute;bottom:32px;left:10px;width:min(380px,94%);max-height:45dvh;overflow:auto}
+#mapHost.wide .info{display:none}
+@media(min-width:851px){#mapHost.wide #spot{left:auto;right:14px}}
+@media(max-width:850px){#mapHost.wide #spot:not(.lift) :is(.mapStory,.neighbours,.sampleCode){display:none}}
+@media(max-width:850px){
+ body[data-page=network] main{align-items:stretch}
+ #mapHost .geoGrid>div,#mapHost #spot{width:100%;box-sizing:border-box;align-self:stretch}
+ #mapHost #geoView{width:100%;height:calc(100dvh - 444px)}
+ #mapHost .geoTools{top:2px;right:7px;max-width:calc(100% - 61px)}
+ #mapHost .geoTools button{min-height:34px}
+ #mapHost .geoGrid>div>small{display:block;position:absolute;bottom:24px;left:6px;background:#fff9ecdd;padding:1px 4px;font-size:10px}
+}
+.switchAtlas{white-space:nowrap;align-self:center;padding:0 12px;font-size:14px}@media(min-width:851px){.switchAtlas{display:none}}
+#spot .sampleCode small{margin-left:.5em}#geoView .railDot[aria-pressed=true] span{pointer-events:none}#spot.lift .mapMore p{font-size:16px}

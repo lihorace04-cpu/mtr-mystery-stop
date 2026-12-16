@@ -144,9 +144,14 @@ function departure(route=null){
   }
   if(read('pref1',false)||matchMedia('(prefers-reduced-motion: reduce)').matches){show();return}
   const panel=$('#pass')
+  panel.dataset.effect=studyFor(r).mode==='色'?'colour':themed(r,'馬賽克')?'tile':'light'
   panel.classList.add('passing')
   stub.innerHTML='<div class=journeyDots aria-hidden=true><i></i><i></i><i></i><i></i></div><h3 role=status>下一站，即將抵達。</h3><p>'+esc(hiddenStory(r))+'</p>'+B('skipFilm','跳過動畫 →','ticket')
-  $('#skipFilm').onclick=show
+  const clue=stub.querySelector('p')
+  const revealClue=setTimeout(()=>{
+   if(clue.isConnected)clue.textContent=readings[r.id][1]
+  },1100)
+  $('#skipFilm').onclick=()=>{clearTimeout(revealClue);show()}
   $('#skipFilm').focus({preventScroll:true})
   timer=setTimeout(show,3050)
  }

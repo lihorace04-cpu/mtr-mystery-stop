@@ -9,3 +9,235 @@ header .brand .wordmark{font-size:21px;gap:4px}
 header .wordmark small{font-size:8px;letter-spacing:.08em}
 }
 @media(max-width:360px){header .wordmark small{display:none}}
+.passport{display:grid;grid-template-columns:1fr 1fr;background:#103832 url(assets/grain.png);background-blend-mode:soft-light;color:#fff2d3;border-radius:5px 18px 18px 5px;overflow:hidden;box-shadow:0 10px 24px #452b141f}
+.passLeaf{margin:12px;padding:clamp(18px,3vw,46px);border:1px solid #d5b87a88}
+.passport .passLeaf h1,.passport .nextLeaf h2{color:inherit;margin:14px 0;line-height:1.18;font-size:clamp(28px,3vw,48px)}
+.passport small{color:#f4ce83;letter-spacing:.12em}
+.passLeaf>strong{font:48px Georgia;color:#ffe2a6}
+.passLeaf i{font:20px Georgia}
+.passLeaf progress{display:block;width:100%;height:5px;margin:12px 0;accent-color:#f6c671}
+.nextLeaf{min-height:290px;display:flex;position:relative;isolation:isolate;align-items:end;padding:28px;text-decoration:none;color:#fff4de;overflow:hidden}
+.nextLeaf img,.nextLeaf:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.nextLeaf:after{content:"";background:linear-gradient(transparent,#071917ee 92%);z-index:-1}
+.passport .nextLeaf{color:#fff4de}
+.stampList,.ticketRail{display:flex;gap:12px;overflow:auto;padding:10px 2px;scroll-snap-type:x proximity}
+.inkStamp,.ticketRail button{scroll-snap-align:start;flex:none;display:grid;gap:3px;text-decoration:none;text-align:center}
+.stampList .inkStamp{color:#f7dcab;border:3px double currentColor;padding:10px;border-radius:50%;min-width:74px;transform:rotate(-6deg);font:13px Georgia}
+.inkStamp b{font-size:19px}
+.ticketRail button{border:1px solid #bcac8a;border-left:7px solid var(--rail);background:#fff6df;color:#113934;border-radius:3px;padding:10px 17px;min-width:92px}
+.ticketRail b{font:700 20px Georgia;letter-spacing:.12em}
+.ticketRail button[hidden],.railTicket[hidden]{display:none!important}
+.railTicket{scroll-margin-top:96px}
+.resumeShelf .coverCaption{display:flex;align-items:center;gap:12px;color:#fff2d5;text-decoration:none;line-height:1.45;text-align:left}
+.coverCaption small{color:#ffd08a;border-right:1px solid;padding-right:12px;flex:none}
+@media(max-width:760px){.passport{grid-template-columns:minmax(0,1fr)}.nextLeaf{min-height:210px;padding:20px}.passLeaf{min-width:0}.resumeShelf{flex-wrap:wrap}.coverCaption{width:100%;font-size:16px}}
+@media(prefers-reduced-motion:no-preference){
+body:not(.pref1) #pass.passing[data-effect=colour] .windowPhoto img{animation:colourReturn 3s both}
+body:not(.pref1) #pass.passing[data-effect=tile] .windowPhoto img{animation:tileReturn 2.8s both}
+body:not(.pref1) #pass.passing[data-effect=light] .windowPhoto img{animation:lightReturn 2.8s both}
+body:not(.pref1) #pass.arrived #stubText h2{animation:stationTitle .55s ease-out both}
+}
+@keyframes colourReturn{0%,30%{filter:grayscale(1) contrast(1.2)}90%,100%{filter:none}}
+@keyframes tileReturn{from{clip-path:inset(30% 28%)}to{clip-path:inset(0)}}
+@keyframes lightReturn{0%{filter:brightness(.28)}100%{filter:brightness(1)}}
+@keyframes stationTitle{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.resumeShelf .coverCaption{color:#153e37;font-weight:700;padding:10px 0}
+.resumeShelf .coverCaption small{color:#96391f}
+.passLeaf{min-width:0}
+.passport .inkStamp{min-height:72px;align-content:center}
+@media print{
+ body:has(.printTicket) :is(header,footer,.dock,.ticketActions),body:has(.printTicket) main>:not(.printTicket){display:none!important}
+ body:has(.printTicket) main{margin:0!important;padding:0!important;width:100%!important}
+ body:has(.printTicket) .printTicket{break-inside:avoid;box-shadow:none;print-color-adjust:exact}
+}
+
+/* Shared reading rhythm and controls */
+:root {
+  --book-ink:#123931;
+  --book-rust:#97371f;
+  --book-edge:#b9ac93;
+  --book-title:Georgia,"Songti TC","PMingLiU","Noto Serif TC",serif;
+  --book-ui:system-ui,"PingFang HK","Microsoft JhengHei",sans-serif;
+  --book-gap:clamp(16px,2vw,28px);
+  scroll-padding-block:88px 92px;
+}
+body main :is(h1,h2,h3,.caption strong){
+  font-family:var(--book-title);
+  text-wrap:balance;
+  line-break:strict;
+}
+body main :is(p,blockquote,figcaption){text-wrap:pretty;overflow-wrap:anywhere}
+body main :is(.fieldNotes,.provenance,.closeRead,.visualNote,.researchFoot,.studioBlock,article) p{
+  line-height:1.78;
+  max-inline-size:68ch;
+}
+body main :is(.cta,.ticket,.inkTool,.link,.chapter,.ticketActions button,.filters input,.filters select,.scopeTabs button){
+  font-family:var(--book-ui);
+  line-height:1.4;
+  letter-spacing:.015em;
+}
+body main :is(.cta,.ticket,.inkTool,.scopeTabs button,.ticketActions button,.ticketActions a,.actions a,.actions button,.chapter summary,.photoNotes summary){
+  min-height:44px;
+  box-sizing:border-box;
+}
+body main :is(.cta,.ticket){border-radius:24px;text-decoration:none;font-weight:650}
+body main :is(.actions,.ticketActions,.scopeTabs){gap:10px;flex-wrap:wrap}
+body main :is(.ticketActions a,.chapter summary,.photoNotes summary){display:inline-flex;align-items:center}
+body main :is(.chapter summary,.photoNotes summary){display:list-item;padding-block:10px;cursor:pointer}
+body main :is(.item.chapter,.photoNotes summary){text-underline-offset:.25em}
+body main :is(.cards,.album){gap:var(--book-gap)}
+body main :is(.filters,.writing,.editOptions) :is(input,select,textarea){font-size:16px;min-height:46px}
+body main textarea{font:inherit;line-height:1.7;resize:vertical}
+body main :is(.fieldNotes,.pairFurther,.researchFoot,.studioBlock){margin-block:clamp(26px,4vw,56px)}
+body main .storycard .caption em{letter-spacing:.035em}
+body main .storycard .caption span{line-height:1.4}
+body main .storycard .caption{background:linear-gradient(0deg,#031915f5,rgba(5,24,21,.8) 48%,transparent);padding-top:42px}
+body main .drawbox em{font:14px/1.55 var(--book-ui);color:#574533}
+body main .drawbox{gap:14px}
+body main .filters input::placeholder{color:#61574c;opacity:1}
+body :is(a,button,summary,select,textarea,input):focus-visible{
+  outline:3px solid #bc461e;
+  outline-offset:3px;
+  box-shadow:0 0 0 3px #fff8df;
+}
+body :is(header,.passport,.firstIssue,.posterCover) :focus-visible{outline-color:#ffd072;box-shadow:0 0 0 3px #142f2d}
+body :is(button,a,summary){touch-action:manipulation}
+body .dock{padding-bottom:env(safe-area-inset-bottom)}
+body main :is(.railTicket,.fieldNotes,.studioBlock){scroll-margin-top:10px}
+@media(max-width:850px){
+  body main .cards{gap:16px}
+  body main .drawbox{display:flex;align-items:flex-start;flex-direction:column;gap:8px}
+  body main .drawbox em{max-width:100%;font-size:14px}
+  body main :is(.actions,.ticketActions){gap:8px 14px}
+  body main :is(.chapter,.ticketActions,.photoTools,.scopePanel){font-size:16px}
+  body main :is(.themes button,.ticketActions button,.ticketActions a,.scopeTabs button,.soundSwitch){min-height:44px}
+  body main :is(input[type=search],textarea,select){font-size:16px}
+  body main .photoTools{gap:4px 14px}
+  body main .photoTools details{margin-left:0}
+  body main .lessonNav{gap:10px;flex-wrap:wrap}
+  body main .fieldNotes{gap:22px}
+  body main .ticketCopy{overflow-wrap:anywhere}
+  body main .resumeShelf .resume{font-size:16px}
+  body main .storycard .caption strong{line-height:1.2}
+  body main .cardgrid{min-width:0}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  html:not(.pref1) main :is(.cta,.ticket,.inkTool,.ticketRail button,.inkStamp,.storycard){
+    transition:transform .18s ease-out,box-shadow .18s ease-out,background-color .18s ease-out;
+  }
+  html:not(.pref1) main :is(.cta,.ticket,.ticketRail button,.storycard):hover{
+    transform:translateY(-2px);
+    box-shadow:0 5px 14px #15291f26;
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.pref1) main :is(.cta,.ticket,.ticketRail button):active{transform:scale(.98)}
+  html:not(.pref1) main :is(.photoNotes,.chapter)[open]>p{animation:pageInk .2s ease-out}
+  html:not(.pref1) #spot .mapStory img{animation:pageInk .22s ease-out}
+  @keyframes pageInk{from{opacity:.5}to{opacity:1}}
+}
+html.pref1 body *,html.pref1 body *::before,html.pref1 body *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body *,body *::before,body *::after{
+    animation:none!important;transition:none!important;scroll-behavior:auto!important;
+  }
+}
+@media print{body main .ticketActions{display:none!important}}
+.reader .photoEssay .visualNote .sunPanel :is(p,b,h2,a){color:#fff6dc}
+.reader .photoEssay .visualNote .sunPanel small{color:#ffd58c}
+.archiveWipe .timeFrames{aspect-ratio:4}
+.timeFrames .detail{position:absolute;inset:0;height:100%;width:100%}
+.timeFrames .old{clip-path:inset(0 calc(100% - var(--edge)) 0 0)}
+.archiveWipe label input{min-height:44px}
+.zSlots,.zDesk{display:grid;gap:16px;margin:24px 0;grid-template-columns:repeat(3,minmax(0,1fr))}
+.zDesk{grid-template-columns:1fr 1fr;align-items:start}
+.zDesk .editOptions{grid-template-columns:1fr;gap:12px}
+.zDesk label{display:block;font-size:15px;font-weight:bold}
+.zDesk :is(input,textarea,select){width:100%;margin-top:6px;padding:12px;font-size:16px}
+.zSlots>div{background:#fff8ea;border-top:5px solid var(--stripe,#afa892);padding:10px;min-width:0}
+.zSlots .emptySlot,.blankCover{display:grid;place-content:center;text-align:center;min-height:125px;border:1px dashed #a59577;color:#745540}
+.zSlots img{width:100%;height:105px;object-fit:cover}
+.zSlots b{display:block;font:700 20px var(--book-title)}
+.zSlots button,.pageJumps button,.issueNav button,.pageTurn button{font:600 14px var(--book-ui);min-height:44px;padding:6px 10px}
+.zPick,.pageJumps{display:flex;gap:10px;overflow:auto;padding:8px 0}
+.zPick button{display:flex;align-items:center;gap:8px;background:#fff8ea;border:1px solid #ab987d;flex:none;padding:5px 12px 5px 5px}
+.zPick img{width:46px;height:46px;object-fit:cover}
+.blankCover{background:#123a33;color:#ffdd99;aspect-ratio:4/5;gap:16px;letter-spacing:.15em}
+.blankCover img{width:60px;margin:auto}
+.issueCover,.endSheet{border-radius:2px;overflow-wrap:anywhere}
+body main .issueCover :is(h1,p,.spine),body main .endSheet :is(h2,p,small){color:#fff6de}
+.issueCover .spine{display:flex;gap:14px;flex-wrap:wrap}
+.issueCover .coverTop{color:#ffd596}
+.issueNav,.pageTurn{gap:6px;align-items:center}
+.pageJumps button{white-space:nowrap;border-bottom:2px solid transparent}
+.pageJumps button[aria-pressed=true]{color:#96381f;border-color:currentColor}
+.pdfHelp{font-size:14px}
+.issueFolio{display:flex;justify-content:space-between;color:#204139;border-top:6px solid var(--stripe);padding:12px 0;font:600 14px Georgia}
+body main :is(.issueEdit,.issue) .postcard{background:#fff9ed;color:#16372f;padding:5%;margin:20px 0;border-radius:0}
+.zStory{min-width:0;overflow-wrap:anywhere}
+.zStory .memo,.endSheet .memo{white-space:pre-wrap}
+.zStory .memo{border-left:2px solid var(--stripe);padding-left:16px}
+.zStory .inkReading{border:0;border-top:1px solid #c6ba9e;padding:14px 0}
+.pages .endSheet{min-height:440px}
+.pages .endSheet .chop{position:static;display:inline-flex;color:#ffdf9c;border-color:currentColor;margin:10px}
+@media screen and (min-width:851px){
+ .issue.spreadView .pages .postcard{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+ .issue.spreadView .pages .postcard .shot{width:100%;margin:0;float:none}
+ .spreadView .issueFolio{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .zDesk{grid-template-columns:1fr}
+ .zSlots{gap:5px}
+ .zSlots>div{padding:5px}
+ .zSlots img{height:66px}
+ .zSlots button{font-size:13px;padding:5px}
+ .zSlots b{font-size:16px}
+ .issue .pageTurn{background:#fcf3e0;bottom:calc(68px + env(safe-area-inset-bottom))}
+ .issueNav button,.pageTurn button{font-size:13px;padding:6px}
+}
+@page zine{size:A4 portrait;margin:13mm}
+@media print{
+ body:has(.issue){page:zine;background:white!important}
+ body:has(.issue) :is(header,footer,.dock,.pageJumps,.pdfHelp,.pageTurn,.issueNav){display:none!important}
+ body:has(.issue) :is(main,.issue,.pages){display:block!important;max-width:none!important;width:100%!important;margin:0!important;padding:0!important;overflow:visible!important}
+ body .issue .pages>section{display:block!important;margin:0!important;break-inside:auto!important;overflow:visible!important;box-shadow:none}
+ body .issue .pages :is(.issueCover,.endSheet){min-height:255mm!important;padding:14mm!important}
+ .issue .pages .issueCover h1{font-size:32pt}
+ body main .issue .pages .postcard{padding:6mm!important}
+ .issue .pages .postcard .shot{width:100%;max-width:none;float:none;margin:0}
+ .issue .pages .postcard .shot .plate{height:80mm;aspect-ratio:auto}
+ .issue .pages .postcard .shot img{object-fit:contain;background:#122e2b}
+ .issue .pages .postcard figcaption{font-size:9pt;line-height:1.35}
+ .issue .pages .postcard a[href]::after{content:none!important}
+ .issue .pages .postcard a{display:inline}
+ .issue .pages .postcard :is(.memo,p){white-space:pre-wrap;overflow-wrap:anywhere;orphans:2;widows:2}
+ .issue.spreadView .pages .postcard .shot{width:46%;margin-right:5%;float:left}
+ .issue .pages .postcard::after{display:block;content:"";clear:both}
+}
+.pages .endSheet .chop{display:inline-grid;white-space:nowrap;overflow-wrap:normal}
+.pages .endSheet .chop small{color:#ffdc96}
+@media(max-width:470px){
+ .pages .endSheet .chop{width:66px;height:66px;font-size:17px;margin:6px 3px}
+ .pages .endSheet .chop small{font-size:10px}
+}
+@media print{
+ .issue .pages .endSheet .chop{transform:none;display:inline-grid}
+ .issue .pages .postcard .issueFolio{display:flex;clear:both;width:100%}
+ .issue .pages .postcard .zStory{overflow:visible}
+}
+.readingGuide:not(.closed){display:grid;grid-template-columns:40% 1fr;overflow:hidden;background:#113a34;color:#fff5dc;border-radius:8px;margin:24px auto;max-width:980px}
+.readingGuide:not(.closed)>div{padding:clamp(20px,4vw,44px)}
+.readingGuide .guidePhoto{position:relative;min-height:210px;display:block}
+.guidePhoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.guidePhoto span{position:absolute;bottom:12px;left:12px;background:#102f29dd;color:#fff5df;padding:5px 12px}
+.guideBar,.guideActions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.guideBar{justify-content:space-between}
+body main .readingGuide:not(.closed) :is(h2,p,.link){color:#fff5dc}
+body main .readingGuide .guideBar :is(small,b){color:#ffd693}
+body main .guideActions .cta{color:#133832;background:#ffdc97}
+.guideActions>*{min-height:44px;display:inline-flex;align-items:center}
+.readingGuide.closed{margin:10px 0}
+.zineStep{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-left:4px solid #a83921;background:#fffaef;color:#16362e;margin:18px 0;padding:16px}
+@media(max-width:650px){.readingGuide:not(.closed){grid-template-columns:1fr}.readingGuide .guidePhoto{min-height:145px}.guideActions{gap:12px}.guideActions>*{font-size:14px}}

@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0a1516",
-  "theme_color": "#0a1516",
+  "background_color": "#f7efdd",
+  "theme_color": "#112f2b",
   "icons": [
     {
       "src": "./mystery-stop.svg",
@@ -23,6 +23,21 @@
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    }
+  ],
+  "description": "從香港 98 個港鐵車站的實拍照片出發，探索站色、書法、馬賽克、公共藝術與建築。抽一站，讀一堂設計故事，收藏三站編成自己的城市小誌。",
+  "shortcuts": [
+    {
+      "name": "抽盲盒",
+      "url": "./#draw"
+    },
+    {
+      "name": "車站圖鑑",
+      "url": "./#library"
+    },
+    {
+      "name": "文化地圖",
+      "url": "./#network"
     }
   ]
 }

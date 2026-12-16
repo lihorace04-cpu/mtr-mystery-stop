@@ -19,3 +19,22 @@
 .tileBoard button[aria-pressed=true],.miniTiles .shine{background:linear-gradient(145deg,#fff9e7,#92a8aa 60%,#f1efe5)}
 @media(max-width:850px){.studioBlock,.tilesLab{display:flex;flex-direction:column;align-items:stretch;padding:17px;gap:12px}.scopeTabs button{font-size:14px;padding:5px 11px}.scopePanel label{grid-template-columns:4.3em minmax(0,1fr) 3.7em}.studioBlock p{font-size:16px}.tileBoard{gap:2px;padding:3px}.scopeWindow{max-width:430px;margin:auto}}
 @media print{.studioBlock,.tilesLab,#lookCloser{display:none}}
+.studioBlock .experiment{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.studioBlock .experiment label{flex:1 0 100%;margin:0}
+.experiment button,.archiveWipe>button,#shadeSun{background:#ffdf9c;color:#123832;font:600 15px/1.4 system-ui;padding:10px 14px;border-radius:24px;min-height:44px}
+.studioBlock .designAnswer{background:transparent;color:#fff4da;padding:10px 0;border-block:1px solid #ffdf9c66;margin:16px 0}
+.studioBlock .designAnswer summary{cursor:pointer;color:#ffdf9c;padding:8px 0}
+.studioBlock .designAnswer p,.studioBlock .experimentResult{color:#fff7e2}
+.archiveWipe{padding:clamp(16px,4vw,44px);background:#faf3df;border:1px solid #c7b798;margin:24px auto}
+.archiveWipe h2{margin-top:0}
+.timeFrames{position:relative;aspect-ratio:1.6;background:#132e29;overflow:hidden}
+.timeFrames img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+.timeFrames img+img{clip-path:inset(0 calc(100% - var(--edge)) 0 0);background:#132e29}
+.timeFrames i{position:absolute;left:var(--edge);inset-block:0;border-left:2px solid #ffda96}
+.archiveWipe label{display:flex;align-items:center;gap:14px}
+.archiveWipe input{flex:1;min-width:0;accent-color:#a33820;height:44px}
+.puzzleGrid{display:grid;grid-template-columns:repeat(3,1fr);max-width:640px;aspect-ratio:1.5;margin:16px auto}
+.puzzleGrid button{background-size:300% 300%;padding:0;border-radius:0;border:1px solid #fff7df88}
+.puzzleGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 5px #ffcd59}
+.sunPanel.shaded svg path[stroke="#ffce68"],.sunPanel.shaded svg .lamp{opacity:.18}
+.sunPanel.shaded svg{background:linear-gradient(120deg,#061b18aa,transparent)}

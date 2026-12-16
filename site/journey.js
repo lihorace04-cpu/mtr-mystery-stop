@@ -78,7 +78,7 @@ function mission(){
  if(s.step===2)chapter('這一站的設計','<small>'+r.n+'　/　'+r.lines+'</small>'+plate(r)+'<p>'+esc(r.story)+'</p><details><summary>研究位置及通行限制</summary>'+esc(r.location)+'。未經實地核實，這是螢幕閱讀練習，毋須出行。</details>','看圖解讀')
  if(s.step===3){
   chapter(esc(lessonName(r)),photoEssay(r)+'<label for=obs>我留意到的細節</label><textarea id=obs rows=2 maxlength=420 placeholder="可以稍後再寫"></textarea>','延伸閱讀')
-  connectPhotos()
+  connectPhotos(r)
   installStudio(r)
   $('#obs').value=s.obs||''
   $('#obs').oninput=e=>{s.obs=e.target.value;save()}

@@ -1,7 +1,24 @@
 Object.assign(editedCopy,{'香港車站地圖':'Hong Kong station map','全線總覽':'Show all stops','返回所選站':'Selected stop','站間連線僅示意方向，不代表實際軌道。':'Lines show connections, not exact track alignments.'})
 // Translate display text only. Original values remain the keys used by filters and notes.
 const languageMode = (() => {
+  const railwayNames={
+    '屯馬綫':'Tuen Ma Line','東鐵綫':'East Rail Line','荃灣綫':'Tsuen Wan Line',
+    '觀塘綫':'Kwun Tong Line','將軍澳綫':'Tseung Kwan O Line','東涌綫':'Tung Chung Line',
+    '港島綫':'Island Line','南港島綫':'South Island Line','迪士尼綫':'Disneyland Resort Line','機場快綫':'Airport Express'
+  }
+  Object.assign(editedCopy,railwayNames,{
+    '相片記錄拍攝當時的情況，位置及現況待實地核實。':'Photos show conditions at the time of capture. Locations and current conditions still need to be checked on site.',
+    '查閱來源與證據限制':'Sources and limitations',
+    '藍田的天橋、會展的樓梯和宋皇臺的大堂，哪裏更適合停下來看展？':'Where is it easiest to pause for an exhibition: the footbridge at Lam Tin, the stairs at Exhibition Centre or the concourse at Sung Wong Toi?',
+    '車站檔案　/　站圖待補證':'Station archive · Plan pending verification',
+    '查看原始資料':'View source material'
+  })
   for (const record of Object.values(catalog)) {
+    const routes=record.lines.split('、').map(line=>railwayNames[line]||line).join(' · ')
+    editedCopy[record.lines]=routes
+    editedCopy[record.lines+'　/　'+record.id+'　/　V75 資料']=routes+' / '+record.id+' / V75'
+    editedCopy[record.n+'　/　'+record.lines]=record.en+' / '+routes
+    editedCopy[record.en+'　/　'+record.lines]=record.en+' / '+routes
     const id = record.id
     const title = editedCopy[lessonName(record)]
     editedCopy[record.story] = storyEnglish[id]
@@ -26,6 +43,7 @@ const languageMode = (() => {
     const id = record.id
     const [first, second, instruction] = focusEnglish[id]
     const guide = readings[id]
+    if (guide[2] && second) editedCopy[guide[1]+'　↔　'+guide[2]]=first+' ↔ '+second
     editedCopy[guide[1]]=first
     if (second) editedCopy[guide[2]]=second
     editedCopy[guide[3]]=instruction
@@ -40,6 +58,13 @@ const languageMode = (() => {
       editedCopy[essays[id][1]]='The lines branch like the cracks in an old paving stone. Up close they divide the surface. From across the platform they trace the petals of a flower.'
     }
   }
+  Object.assign(editedCopy,{
+    '觀察提示':'What to look for','對照實拍與解讀':'Photo notes',
+    '還原色彩':'Restore colour','黑白對照':'Compare in greyscale',
+    '先看黑字的輪廓，再切換黑白。站名還清楚嗎？':'Look at the edges of the letters. Can you still read the name in greyscale?',
+    '黃色消失了，黑字和淺底之間的明暗差仍在。站色幫你認出車站，明暗對比幫你讀出站名。':'The yellow disappears, but the dark letters still stand out. Colour helps identify the station. Contrast makes its name legible.',
+    '香港車站故事':'Hong Kong Station Stories','首頁':'Home','探索車站':'Explore stations','我的收藏':'My collection'
+  })
   let english = read('mtr-language', 'zh-HK') === 'en'
   const originals = new WeakMap()
   const chinese = /[\u3400-\u9fff]/
@@ -54,7 +79,28 @@ const languageMode = (() => {
   })
   function translate(text) {
     const key = text.trim()
+    if(key.startsWith('車站檔案　/　歷史站圖 ')) return 'Station archive · Historical plan '+key.split(' ').at(-1)
+    if(key.startsWith('研究記錄的位置　·　'))return 'Recorded location · '+translate(key.split('　·　')[1].split('；')[0])
+    if(/^來源 [0-9]+ ↗$/.test(key))return key.replace('來源','Source')
+    if(key.startsWith('放大相片　'))return 'Enlarge photo · '+translate(key.slice(5))
+    if(key.startsWith('打開完整照片　'))return 'Full photograph · '+translate(key.slice(7))
     if (!chinese.test(key)) return text
+    if (/^.+站　／　[0-9]{4}　⤢$/.test(key))return translate(key.split('站　')[0])+' · '+key.match(/\d{4}/)[0]+' ⤢'
+    if(key.startsWith('沿途一問'))return 'Along the way · '+translate(key.split('／').at(-1).trim())
+    if(key.includes('　／　兩個視角'))return key.slice(0,2)+' / Two viewpoints'
+    if(key.includes('　／　同一張照片的兩處細節'))return key.slice(0,2)+' / Two details in one photograph'
+    if(key.startsWith('還差 ')&&key.includes('不同車站'))return 'Stations still needed: '+key.match(/\d+/)[0]
+    const count = (n, noun) => n+' '+noun+(Number(n)===1?'':'s')
+    const results=key.match(/^(\d+) 站\s*\/\s*(\d+) 堂課$/)
+    if(results)return count(results[1],'station')+' · '+count(results[2],'lesson')
+    const total=key.match(/^(\d+) 站\s*\/\s*文化地圖$/)
+    if(total)return count(total[1],'station')+' · Culture map'
+    const tickets = key.match(/^已收藏\s*\/\s*(\d+) 站\s*·\s*(\d+) 張車票$/)
+    if (tickets) return count(tickets[1],'station')+' · '+count(tickets[2],'ticket')
+    const notesCount = key.match(/^已收藏\s*\/\s*(\d+) 篇手記$/)
+    if (notesCount) return ' saved · '+count(notesCount[1],'note')
+    if (/^\d+ 站$/.test(key)) return count(key.split(' ')[0],'station')
+    if (key.startsWith('文化地圖') && key.includes('已收藏')) return 'Culture map · '+key.match(/\d+/)?.[0]+' saved'
     if (/^\d+ 站 /.test(key) && key.includes('可選')) return key.replace('站','stops').replace('堂課可選','lessons')
     if (key.startsWith('編輯小誌')) return key.replace('編輯小誌','Edit zine')
     if (key.startsWith('走進') && key.endsWith('站') && editedCopy[key.slice(2,-1)]) return 'Explore '+editedCopy[key.slice(2,-1)]
@@ -101,6 +147,10 @@ const languageMode = (() => {
       const id=parent.closest('#pass').dataset.lesson
       if(id)output=focusEnglish[id][2]
     }
+    if(english && parent.matches('.scopePanel h2')){
+      const id=parent.closest('.studioBlock')?.querySelector('[data-lesson]')?.dataset.lesson
+      if(id&&focusEnglish[id])output=focusEnglish[id].slice(0,2).filter(Boolean).join(' · ')
+    }
     if (english && parent.matches('.provenance p')) output=storyEnglish[parent.parentElement.dataset.lesson]||output
     if (english && parent.matches('.pin span')) output=primary(source.trim())?.code||output
     record[attribute]={source,output}
@@ -143,3 +193,6 @@ const languageMode = (() => {
   refresh([document.documentElement])
   return {translate}
 })()
+
+
+Object.assign(editedCopy,{'設計觀察室 ↓':'Photo lab ↓','設計觀察室':'Photo lab'})

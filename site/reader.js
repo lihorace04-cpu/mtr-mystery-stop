@@ -10,6 +10,16 @@ function pictureIndices(r){
  return t.refOnly?[0]:[...new Set(t.steps.map(s=>s.pic))]
 }
 const lessonName=r=>essays[r.id][0]
+function photoReading(r,t){
+ const guide=readings[r.id]
+ const notes='<details class="photoNotes"><summary>對照實拍與解讀</summary><p>'+esc(essays[r.id][1])+'</p></details>'
+ if(t.refOnly)return '<div class="closeRead"><p>'+esc(fieldQuestions[r.id])+'</p>'+notes+'</div><div class="visualNote">'+solarPanel(r)+'</div>'
+ const prompt=fieldQuestions[r.id]
+ const context=t.scope&&t.scope!=='實拍觀察'?'<small>'+esc(t.scope)+'</small>':''
+ const seen=r.id==='V18-014'?'':context+'<p>'+esc(t.seen)+'</p>'
+ return '<div class="closeRead"><small>觀察提示</small><p id="photoQuestion">'+esc(prompt)+'</p></div>'+
+ '<div class="visualNote">'+notes.replace('</details>',seen+'</details>')+'</div>'
+}
 function photoEssay(r){
  const t=studyFor(r),indices=pictureIndices(r),pics=lensPhotos(r.n)
  const panels=indices.map((i,k)=>{
@@ -22,18 +32,27 @@ function photoEssay(r){
  const story=r.id==='V17-007'?'李慧嫻以六件陶瓷人物雕塑記錄香港人的日常動作。《行人、閒人》讓路過的乘客，從陌生人的姿勢認出自己的生活。':r.story.replace('V8已轉錄2025年研究的','2025年研究記錄的').replace('；','。').replace('：','，')
  return '<section class="photoEssay'+(indices.length===2?(r.id==='V17-003'?' double portraitPair':' double'):'')+'"><div class=photoPlates>'+panels+'</div>'+
  '<div class=photoTools>'+tools+'<details><summary>攝影與出處</summary><div class=byline>'+credits+'</div></details></div>'+
+ photoReading(r,t)+
  '<div class=provenance data-lesson="'+r.id+'"><small>設計故事　／　'+(r.id==='V17-005'?'車站設計的緣由':label(r))+'</small><p>'+esc(story)+'</p></div>'+
- '<div class=closeRead><small>看圖解讀</small><p>'+esc(essays[r.id][1])+'</p></div>'+
- '<div class=visualNote>'+(t.refOnly?solarPanel(r):'<small>'+(t.scope&&t.scope!=='實拍觀察'?esc(t.scope):'相中所見')+'</small><p>'+esc(t.seen)+'</p>')+'</div></section>'+engineNotes(r)+(r.id==='V17-005'?suwDesign():'')
+ '</section>'+engineNotes(r)+(r.id==='V17-005'?suwDesign():'')
 }
-function connectPhotos(){
+function connectPhotos(r){
  const area=$('.photoPlates')
  for(const [id,cls,off,on] of [['tip','marked','標示細節','收起標示'],['shade','mono','轉成黑白','還原站色']]){
   const btn=$('#'+id)
   if(!btn)continue
   function set(active){area.classList.toggle(cls,active);btn.setAttribute('aria-pressed',String(active));btn.textContent=active?on:off}
   set(id==='tip'&&read('pref3',false))
-  btn.onclick=()=>set(!area.classList.contains(cls))
+  btn.onclick=()=>{
+   set(!area.classList.contains(cls))
+   if(id==='shade'&&r?.id==='V18-014'){
+    const question=$('#photoQuestion')
+    question.setAttribute('aria-live','polite')
+    question.textContent=area.classList.contains(cls)
+     ?'黃色消失了，黑字和淺底之間的明暗差仍在。站色幫你認出車站，明暗對比幫你讀出站名。'
+     :fieldQuestions[r.id]
+   }
+  }
  }
  if($('#daylight'))setupSolar()
 }
@@ -54,7 +73,7 @@ function fieldLesson(r){
  const compare='<section class=pairFurther><small>跨站對讀</small><h3>'+esc(chain.question)+'</h3><div class=destinations>'+near.map(a=>A('read-'+a.id,nextVisual(a)+'<span><b>'+a.n+' →</b>'+esc(lessonName(a))+'</span>','nextStop')).join('')+'</div></section>'
  const info='<section class=researchFoot><small>'+esc(r.lines)+'　/　'+r.id+'　/　V75 資料</small><p>研究記錄的位置　·　'+esc(r.location)+'</p><em>相片記錄拍攝當時的情況，位置及現況待實地核實。</em><div class=byline>'+studyRefs(r)+extraEvidence(r)+'</div>'+(r.grade!=='A'?'<p>本課待補證　/　'+esc(r.gap)+'</p>':'')+research(r)+'</section>'
  main.innerHTML='<article class="lessonPage reader">'+lead+photoEssay(r)+alternative+paper+compare+info+archive(r)+colourStudy(r)+actions(A('network','文化地圖'),A('library','繼續探索'))+'</article>'
- connectPhotos()
+ connectPhotos(r)
  installStudio(r)
  const obs=$('#obs'),thought=$('#thought')
  obs.value=s.obs||'';thought.value=s.text||''
@@ -66,4 +85,3 @@ function fieldLesson(r){
   else $('#kept').textContent='未能儲存，請保留這一頁並複製手記。'
  }
 }
-

@@ -20,7 +20,7 @@ const englishCopy = {
  "搜尋": "Search",
  "全部": "All",
  "我的工具": "My tools.",
- "再次探索": "♪ To explore again ♪",
+ "再次探索": "Explore again",
  "隨機": "Random",
  "目的地": "Destination",
  "未定": "Undetermined",
@@ -36,7 +36,7 @@ const englishCopy = {
  "文化地圖": "Cultural map",
  "收藏館": "Collection",
  "一個未被發現": "One undetected.",
- "的設計故事": "♪ Design stories ♪",
+ "的設計故事": "design story",
  "閱讀設定": "Read Settings",
  "刪除手記": "Remove Notes",
  "放大相片": "Zoom in on the photos.",
@@ -76,7 +76,7 @@ const englishCopy = {
  "打開車門": "Open the door.",
  "出發站": "Let's go.",
  "略過": "Skip",
- "感興趣的故事": "♪ Interested stories ♪",
+ "感興趣的故事": "Story theme",
  "探索模式": "Explore Mode",
  "原定目的地": "Original destination",
  "文化興趣": "Cultural interest",
@@ -131,7 +131,7 @@ const englishCopy = {
  "上一個故事": "Previous story",
  "等車的人": "The man waiting for the car.",
  "屯馬綫": "The line of the treas.",
- "東鐵綫": "East Steel Line",
+ "東鐵綫": "East Rail Line",
  "機場快綫": "Airport Express.",
  "港島綫": "Hong Kong Island Line",
  "C 公共藝術": "C Public art",
@@ -165,7 +165,7 @@ const englishCopy = {
  "恆安": "Heng On",
  "馬賽克": "Embedded Paint",
  "文化收藏館": "Cultural collection",
- "← 返回": "♪ Back to the ♪",
+ "← 返回": "← Back",
  "215 張相片": "215 Photo",
  "我的文化車票": "My cultural ticket.",
  "從一個細節開始": "Start with a detail.",
@@ -312,7 +312,7 @@ const englishCopy = {
  "切換圖鑑": "Toggle Map",
  "站色與字體": "Station Colours & Fonts",
  "文化地圖　→": "Cultural map",
- "關於這個計劃　→": "About this plan.",
+ "關於這個計劃　→": "About Between Stops →",
  "佐敦站": "Jordan Station",
  "香港大學站": "HKU station",
  "寶琳站": "Po Lam Station",
@@ -485,7 +485,7 @@ const englishCopy = {
  "垂直交通、導向": "Vertical transport, orientation",
  "車道上的字": "Words on the driveway.",
  "遠處的巴士": "A far-off bus.",
- "← 上一步": "♪ Bang, bang, bang, boom, bang, whoa, whoa, hey, whoa, come",
+ "← 上一步": "← Previous step",
  "站間": "The station blind box.",
  "宋皇臺": "Sung Wong Toi",
  "上環以後": "Sheung Wan, later",
@@ -552,7 +552,7 @@ const englishCopy = {
  "署名（選填）": "Signature (selection)",
  "按行程抽站　→": "-At the station.",
  "自行選站　→": "Self-choice station",
- "← 隨機盲盒": "♪ The random blind box ♪",
+ "← 隨機盲盒": "← Random draw",
  "跳過已收藏站": "Skip collection",
  "試排一段探索行程": "Try and schedule an exploratory trip",
  "設定模擬行程 →": "Set Simulation Processes",
@@ -573,12 +573,12 @@ const englishCopy = {
  "圖案源自甚麼？": "What's the pattern from?",
  "查閱原始資料 ↗": "Access to source materials",
  "查閱來源與證據限制": "Access to sources and evidentiary limitations",
- "研究來源 1 ↗": "Research source 1 ⁇",
- "原始記錄 1 ↗": "Original Record 1 ⁇",
+ "研究來源 1 ↗": "Research source 1 ↗",
+ "原始記錄 1 ↗": "Original Record 1 ↗",
  "原始記錄 2 ↗": "Original Record 2",
  "座面下的小窗": "A little window under the seat.",
  "美孚 →": "Mei Foo",
- "原始資料 1 ↗": "Source 1 ⁇",
+ "原始資料 1 ↗": "Source 1 ↗",
  "原始資料 2 ↗": "Source 2",
  "研究來源 2 ↗": "Research source 2",
  "修訂記錄來源 ↗": "Revision of sources of records",
@@ -676,7 +676,7 @@ const englishCopy = {
  "流動城市、社區藝術": "Mobile cities, community arts",
  "歷史保育、工程倫理": "History conservation, engineering ethics",
  "黑字與黃底": "Black and Yellow Bottom",
- "明暗對比、導向": "♪ To contrast, to guide ♪",
+ "明暗對比、導向": "Contrast and wayfinding",
  "港島綫月台": "Hong Kong Island Line Station",
  "日期　2008-03-22": "Dates 2008-03-22",
  "紅色識別、公共藝術": "Red recognition, public art.",
@@ -890,7 +890,7 @@ const englishCopy = {
  "03 假設分成兩組": "03 Assumptions divided into two groups",
  "原始資料 3 ↗": "Source 3",
  "原始資料 4 ↗": "Source 4",
- "研究來源 3 ↗": "Source of research 3 ⁇",
+ "研究來源 3 ↗": "Source of research 3 ↗",
  "研究來源 4 ↗": "Research sources 4",
  "大地陶詞、考古文物": "Land-based ceramics, archaeological objects",
  "傳統工藝、功能美學": "Traditional crafts, functional aesthetics",
@@ -961,7 +961,7 @@ const englishCopy = {
  "B出口《再創存在》": "B exports Re-introduced Existence",
  "方磚怎樣轉彎？": "How do you turn the brick?",
  "油麻地 →": "Yau Ma Tei",
- "原始記錄 3 ↗": "Original record 3 ⁇",
+ "原始記錄 3 ↗": "Original record 3 ↗",
  "屯門 →": "Tuen Mun",
  "抽象構圖、動線": "Abstract diagram, action line",
  "類型　官方作品圖組": "Type of official work",
@@ -973,10 +973,10 @@ const englishCopy = {
  "生活觀察、人文藝術": "Lifewatch, human art",
  "西灣河 →": "What's the point?",
  "拍攝／發布日期　2016": "Date of filming/publication 2016",
- "原始記錄 4 ↗": "Original records 4 ⁇",
- "原始記錄 5 ↗": "Original record 5 ⁇",
- "原始記錄 6 ↗": "Original records 6 ⁇",
- "原始記錄 7 ↗": "Original record 7 ⁇",
+ "原始記錄 4 ↗": "Original records 4 ↗",
+ "原始記錄 5 ↗": "Original record 5 ↗",
+ "原始記錄 6 ↗": "Original records 6 ↗",
+ "原始記錄 7 ↗": "Original record 7 ↗",
  "太子　/　2022": "Prince / 2022",
  "用金屬留住一瞬水花": "I'm gonna use the metal to keep the water in a flash.",
  "可支持主張　歷史位置關聯": "It's a case of historical location.",
@@ -1051,7 +1051,7 @@ const englishCopy = {
  "日期　2013-05-25": "Dates 2013-05-25",
  "日期　2024-02": "Date 2024-02",
  "藝術如何改變旅途的感受？": "How does art change the way it feels?",
- "往輕鐵的轉乘通道": "♪ To the light iron turn channel ♪",
+ "往輕鐵的轉乘通道": "Passage to Light Rail",
  "影像種類　歷史工程照片": "Image type, historical engineering photos.",
  "多模式接駁、聲學": "Multi-modal connection, acoustics",
  "公開入口及輕鐵指示": "Open entrance and light iron instructions",
@@ -1099,7 +1099,7 @@ const englishCopy = {
  "2020　/　環境實拍": "2020 / Environment reality",
  "接着讀　/　跨站對照": "Continue reading / cross-site",
  "中環歷史相簿　→": "Central History Album",
- "研究與素材署名　→": "Research and material signature",
+ "研究與素材署名　→": "Research and image credits →",
  "2013　/　隧道地面引導線": "2013/ Tunnel ground guide",
  "堅尼地城站": "Kennedy Town Station",
  "大埔墟站": "Tai Po Market Station",
@@ -1139,7 +1139,7 @@ const englishCopy = {
  "這班車，開到哪裏？": "Where's the bus going?",
  "十年後，再看一次。": "Ten years later, look again.",
  "逐張查看照片與出處": "Check photos and locations one by one",
- "← 車站圖鑑": "♪ The subway map ♪",
+ "← 車站圖鑑": "← Station guide",
  "設計故事　／　公共藝術": "Design story / Public art",
  "影像ID　IMG51-01": "Image ID IMG51-01",
  "車站　顯徑": "Subway station Hin Keng",
@@ -1147,7 +1147,7 @@ const englishCopy = {
  "證據ID　IMG71-01": "Evidence ID IMG71-01",
  "證據ID　IMG71-03": "Evidence ID IMG71-03",
  "核查狀態　已目視／背景": "Verification status Visible/background",
- "研究所列圖則 1 ↗": "The chart of the study is 1 ⁇",
+ "研究所列圖則 1 ↗": "The chart of the study is 1 ↗",
  "入口行人通道太陽能地磚": "The entrance walker's solar bricks.",
  "坐在樓房的哪一層？": "Which floor is it?",
  "影像ID　IMG51-14": "Image ID IMG51-14",
@@ -1537,7 +1537,7 @@ const englishCopy = {
  "98 站　/　文化地圖": "98 Station / Cultural Map",
  "各綫圖例與站名表": "Line legends and station name lists",
  "已收藏　 /　0 篇手記": "Collection of / 0 pieces of handwritten notes",
- "閱讀與本機資料設定　→": "Read and set the data on the machine",
+ "閱讀與本機資料設定　→": "Reading settings and local data →",
  "限個人或非商業內部使用 ↗": "Individual or non-commercial in-house use restricted",
  "2019　/　專題實拍": "2019 / Thematic reality",
  "杏花邨站": "Heng Fa Chuen Station",
@@ -1768,7 +1768,7 @@ const englishCopy = {
  "Remi Rough 的通道壁畫": "Remi Rough's channel mural",
  "在兩組線的交點碰面": "Meet me at the intersection of the two lines.",
  "影像ID　IMG50-02": "Image ID IMG50-02",
- "動感清晨、轉乘改造": "♪ Move in the morning, spin in the retrofit ♪",
+ "動感清晨、轉乘改造": "Morning in Motion and interchange improvements",
  "大堂《假山石71#》": "Hall, Psychic Rock 71#",
  "太古　/　2024": "Tai Koo / 2024",
  "甚麼讓它看起來不像普通石頭？": "What makes it look like a normal stone?",
@@ -1873,7 +1873,7 @@ const englishCopy = {
  "九龍　/　2025": "Kowloon / 2025",
  "出了站，廣場就是下一張地圖": "The next map is the square.",
  "天水圍 →": "Tin Shui Wai",
- "荃灣西 →": "♪ The world is so full of shit ♪",
+ "荃灣西 →": "Tsuen Wan West →",
  "現況另核；不當作通行圖": "Status other than approved; not used as a road map",
  "影像ID　IMG63-02": "Image ID IMG63-02",
  "奧運　/　2024": "Olympic / 2024",
@@ -2129,7 +2129,7 @@ const englishCopy = {
  "車站　黃大仙": "Wug Tai Sin subway station",
  "樂富　/　Lok Fu": "Lok Fu / Lok Fu",
  "樂富　 /　 設計觀察室": "Lok Fu / Design Observation Room",
- "拉近看局部，拉遠看全景": "♪ Close to the locals, wide to the landscape ♪",
+ "拉近看局部，拉遠看全景": "Zoom in for detail or out for context.",
  "兩個同屬綠色的樣本能否有所區別？": "Can there be any difference between two identical green samples?",
  "尖沙咀 →": "Tsim Sha Tsui",
  "月台站名色彩與路綫指示": "Station name colour and route instructions",
@@ -2285,7 +2285,7 @@ const englishCopy = {
  "奧運　 /　 設計觀察室": "Olympic / Design Observation Room",
  "你最常用哪種方式到達車站？": "What's your most common way to get to the subway?",
  "南昌　/　2023": "Nam Cheong / 2023",
- "東涌綫、屯馬綫": "Tung Chung line, Dunma line",
+ "東涌綫、屯馬綫": "Tung Chung line, Tuen Ma Line",
  "東涌　/　Tung Chung": "Tung Chung / Tung Chung",
  "東涌　 /　 設計觀察室": "Tung Chung/ Design Observation Room",
  "八個一樣大的圓，為何越來越小？": "Eight as big as it is. Why are they smaller?",
@@ -2381,8 +2381,8 @@ const englishCopy = {
  "放大彩虹站照片": "Zoom in on Choi Hung station photos",
  "宋皇臺　/　歷史": "Sung Wong Toi/ History",
  "彩虹　/　視覺設計": "Choi Hung / Visual Design",
- "Hin Keng　/　屯馬綫": "Hin Keng/ Dunma Line",
- "顯徑　/　屯馬綫": "Hin Keng/ Dunma Line",
+ "Hin Keng　/　屯馬綫": "Hin Keng/ Tuen Ma Line",
+ "顯徑　/　屯馬綫": "Hin Keng/ Tuen Ma Line",
  "Kai Tak　/　屯馬綫": "Kai Tak/ Band-Aid",
  "啟德　/　屯馬綫": "Kai Tak/ Band-Aid",
  "Tai Koo　/　港島綫": "Tai Koo / Hong Kong Island Line",
@@ -2419,7 +2419,7 @@ const englishCopy = {
  "CITY ZINE　/　私人草稿": "CITY ZINE / Private Draft",
  "還差 3 個不同車站。": "There are three different subway stations still missing.",
  "三個站，有甚麼相同與不同？": "Three stations. What's the same and different?",
- "站名黃柱與深灰色柱底": "Station name Yellow and Dark Grey",
+ "站名黃柱與深灰色柱底": "Yellow station pillar with a dark grey base",
  "中環站，港島綫。": "Central Station, Hong Kong Island Line.",
  "堅尼地城　/　公共藝術": "Kennedy Town / Public Art",
  "中環　/　上環以後": "Central / Sheung Wan Later",
@@ -2462,7 +2462,7 @@ const englishCopy = {
  "作者／來源　藝術家梁志和官方網站": "Author/source Artist Liang Ji and official website",
  "青衣　 /　 設計觀察室": "Tsing Yi/ Design Observation Room",
  "環境氣流；不需要當下看見移動。": "Environmental currents; no immediate movement is required.",
- "觀塘綫、屯馬綫": "Kwan Tong Line, Dunma Line",
+ "觀塘綫、屯馬綫": "Kwun Tong Line, Tuen Ma Line",
  "欣澳　 /　 設計觀察室": "Sunny Bay/ Design Observation Room",
  "授權／使用狀態　CC BY 4.0": "Authorization/Use Status CC BY 4.0",
  "IMG67-01 · V67證據核查": "IMG67-01 V67 Evidence Verification",
@@ -2472,7 +2472,7 @@ const englishCopy = {
  "一條龍舟如何在站內起伏？": "How does a dragon boat get up and down inside the station?",
  "扶梯旁的兩扇時光窗 ↓": "Two time windows by the escalator.",
  "例如鄉村與現代住宅生活；依實物回答。": "For example, rural and modern residential life; in kind.",
- "觀塘綫、東鐵綫": "Kwun Tong Line, East Steel Line",
+ "觀塘綫、東鐵綫": "Kwun Tong Line, East Rail Line",
  "街上那陣風有了輪廓 ↓": "The wind in the street has a contours.",
  "金鐘　 /　 設計觀察室": "Admiralty / Design Observation Room",
  "透過幕門看柱身的橫向色帶": "The horizontal belt through the curtain door.",
@@ -3074,10 +3074,10 @@ const englishCopy = {
  "啟德　/　一條懸空的線": "Kai Tak/ A suspended line",
  "對照原始資料，寫下你找到的線索。": "Write down the clue you found against the original.",
  "柴灣　/　用不同感官讀地圖": "Chai Wan / Read Maps With Different Sensors",
- "油塘站　／　2023　⤢": "Yau Tong Station / 2023 ⁇",
+ "油塘站　／　2023　⤢": "Yau Tong Station / 2023 ↗",
  "讀油塘的陶瓷人物 ↗": "The pottery character of Yau Tong.",
  "北角地面上低調的弧線": "North Point low-key arc line on the ground",
- "站間　/　獨立文化學習計劃": "Site blind box classroom / Independent cultural learning programme",
+ "站間　/　獨立文化學習計劃": "Between Stops · Independent cultural learning project",
  "大埔墟十片葉子裏的尺度差異": "Tai Po Market's scale difference in ten leaf leaves",
  "上水的雙魚河變成流線和水滴": "The river is a stream and a drop.",
  "青衣大堂裏看得見的氣流": "The air currents that can be seen in the lobby of Tsing Yi.",
@@ -3450,7 +3450,7 @@ const englishCopy = {
  "鋼的反射讓旁邊的環境也走進了作品。": "The mirror of steel lets the environment go into the work.",
  "《行人、閒人》把等候留在油塘": "\"Screw, Free\" stays waiting at Yau Tong",
  "元朗把竹竿上的衣物留在月台": "Yuen Long, leave the clothes on the pole on the platform.",
- "黃竹坑天橋上的黃竹和鷺鳥": "♪ Wong Chuk Hang ♪ ♪ # ♪ The bamboo and the ostrich on the bridge ♪",
+ "黃竹坑天橋上的黃竹和鷺鳥": "Yellow bamboo and egrets on the Wong Chuk Hang footbridge",
  "旺角東月台上的蝌蚪與列車": "The train and the tarts on the Mong Kok East platform.",
  "杏花邨居民成了雕塑的主角": "Heng Fa Chuen, the inhabitants of the statue are the main protagonists.",
  "把調景嶺的住宅做成長椅": "Make a growth chair for Tiu Keng Leng's house.",
@@ -3695,8 +3695,8 @@ const englishCopy = {
  "Choi Hung　/　觀塘綫": "Choi Hung/ Kwun Tong",
  "彩虹　/　觀塘綫": "Choi Hung/ Kwun Tong",
  "彩虹　/　遮住站名之後": "Choi Hung / Cover the name of the station",
- "Hung Hom　/　東鐵綫、屯馬綫": "Hung Hom/ East Steel Line, Dunma Line",
- "紅磡　/　東鐵綫、屯馬綫": "Hung Hom/ East Steel Line, Dunma Line",
+ "Hung Hom　/　東鐵綫、屯馬綫": "Hung Hom/ East Rail Line, Tuen Ma Line",
+ "紅磡　/　東鐵綫、屯馬綫": "Hung Hom/ East Rail Line, Tuen Ma Line",
  "鑽石山　/　藏在牆上的鑽石": "Diamond Hill / Diamonds hidden on walls",
  "將軍澳　/　時間疊在字裏": "Tseung Kwan O/ Time stacked in word",
  "在觀塘把行人、車輛和鐵路分層": "In Kwun Tong, we'll divide pedestrians, vehicles and railways.",
@@ -3939,7 +3939,7 @@ const englishCopy = {
  "2024　/　青綠站名柱與地面箭嘴": "2024 / Green station name column and ground arrow",
  "2022　/　黃綠牆板上的書法站名": "2022 / Name of the calligraphy station on the yellow green wall board",
  "2025　/　月台白色牆板上的黑色站名": "2025 / Name of black station on the white wallboard",
- "2022　/　站名黃柱與深灰色柱底": "2022 / Station name Yellow and Dark Grey",
+ "2022　/　站名黃柱與深灰色柱底": "2022 / Yellow station pillar with a dark grey base",
  "2022　/　淡紫牆面與書法站名": "2022 / Name of the Light Purple Wall and Calligraphy Station",
  "2022　/　紫色牆板上的大字與雙語導向": "2022 / Big print and bilingual orientation on purple wallboards",
  "2022　/　靠牆引路帶與綠色站名牆": "2022 / Wall-based lead and green station name wall",
@@ -4010,7 +4010,7 @@ const englishCopy = {
  "訊點、引領前行、脈綠、立體中庭": "Points, lead forward, green, stereo-court",
  "車站檔案　/　歷史站圖 2024-05": "Subway station archives / History station",
  "圖形來自單塊磚的形狀，還是多塊磚的排列？": "Is the graphic from the shape of a single brick, or is it organized in multiple bricks?",
- "屯馬綫月台與觀塘綫月台": "Tumor line and Kwun Tong line",
+ "屯馬綫月台與觀塘綫月台": "Tuen Ma Line and Kwun Tong line",
  "站名換了底色和字色，依然容易辨認。": "The name of the station is changed to the background and the colour, and remains easy to identify.",
  "明暗、輪廓或筆畫對比；以現場觀察為準。": "Darkness, contours or pen comparison; based on on on-site observations.",
  "限制　與2005照片位置未匹配，不能斷言原牆換色": "Limit not matched to 2005 photo location, not a word of original wall color",
@@ -4023,7 +4023,7 @@ const englishCopy = {
  "車站檔案　/　歷史站圖 2024-07": "Stations, stations, stations, and stations",
  "車站檔案　/　歷史站圖 2024-12": "Stations and stations",
  "車站工地怎樣為老街坊留位？ ↓": "How do we keep our old neighborhood on the subway site?",
- "站名黃柱與深灰色柱底　/　2022": "Station name Yellow and Dark Grey Bottom / 2022",
+ "站名黃柱與深灰色柱底　/　2022": "Yellow station pillar with a dark grey base / 2022",
  "研究記錄的位置　·　月台站名牆／站牌": "Location of research records . Station name wall/placard",
  "不推斷原設計者配色動機；2026現況仍待核。": "No inference is made as to the original designer ' s colouring motive; the status quo of 2026 remains to be confirmed.",
  "來源及內容　Qwer132477 港島綫月台": "Source and content Qwer132477 Hong Kong Island Line",
@@ -4151,7 +4151,7 @@ const englishCopy = {
  "限制　含訪客線索；需審核人物私隱；非現況證明": "Subjects: Subjects:",
  "車公廟　/　Che Kung Temple": "Che Kung Temple/ Che Kung Temple",
  "屯馬綫　/　V22-014　/　V75 資料": "Line of the Bandar / V22-014/V75",
- "屯馬綫　/　V22-015　/　V75 資料": "Tumor line / V22-015 / V75 Information",
+ "屯馬綫　/　V22-015　/　V75 資料": "Tuen Ma Line / V22-015 / V75 Information",
  "放大相片　沙田圍站高架結構及道路": "Zoom in on the photo Sha Tin Wai station structure and roads",
  "打開完整照片　沙田圍站高架結構及道路": "Open full photo Sha Tin Wai station structure and roads",
  "屯馬綫　/　V22-016　/　V75 資料": "The line of the treasuries / V22-016/V75",
@@ -4226,25 +4226,25 @@ const englishCopy = {
  "預覽核驗　已查看960×720預覽及檔案頁": "Preview check. 960 x 720 preview and archive pages viewed",
  "可支持的主張　玻璃色塊和金屬支架；非真正被單": "Supportable propositions: glass blocks and metal stubs; not really singled",
  "顯徑　/　光伏原理示意 · 非實拍": "Hin Keng / Optical Moderation",
- "屯馬綫　/　V17-002　/　V75 資料": "Tumor Line / V17-002 / V75 Information",
+ "屯馬綫　/　V17-002　/　V75 資料": "Tuen Ma Line / V17-002 / V75 Information",
  "作品／影像內容　Solar Paver 太陽能地磚日間實景": "Solar Paver Solar Grounds Days",
  "研究與發布狀態　官方位置示意；不計作實景照片": "State of research and publication Official location; no reality photos",
  "同站另一課　/　一條四十米長的住宅時間線 →": "Another class at the same station / a 40-metre-long residential time line",
  "拍攝日期／日期口徑　2020-11-18 10:05:21": "Date/date caliber 2020-11-18 10:05:21",
  "拍攝日期／日期口徑　2020-11-18 10:02:20": "Date/date caliber 2020-11-18 10:02:20",
  "如果你要在常經過的車站加一個展櫃，你會把它放在哪裏？": "If you were to add a display counter to the subway station that you used to pass, where would you put it?",
- "屯馬綫　/　V17-005　/　V75 資料": "Tumor Line / V17-005 / V75 Information",
+ "屯馬綫　/　V17-005　/　V75 資料": "Tuen Ma Line / V17-005 / V75 Information",
  "作品／影像內容　2024年更新後考古展覽文物櫃近景": "The works/images, the retrofitting of the archaeological exhibition cabinet in 2024.",
  "研究與發布狀態　直接現場視覺支援；同源系列第2張": "Direct on-site visual support; Same Source Series, 2nd",
- "屯馬綫　/　V17-006　/　V75 資料": "Tumor Line / V17-006/V75 Information",
+ "屯馬綫　/　V17-006　/　V75 資料": "Tuen Ma Line / V17-006/V75 Information",
  "課堂關聯　V17-006；作品名稱、藝術家及年份互證": "Classroom connection V17-006; title of work, artist and annual certificate",
  "限制／權利　港鐵圖像及藝術作品權利待核；並非考古實物": "Limitation/rights MTR rights to image and art works; not archaeological objects",
  "V75全課實地任務 第 8 行　/　案頭 A 級": "V75 Full field mission Line / Header A",
- "屯馬綫　/　V17-008　/　V75 資料": "Tumor Line / V17-008 / V75 Information",
+ "屯馬綫　/　V17-008　/　V75 資料": "Tuen Ma Line / V17-008 / V75 Information",
  "研究記錄的位置　·　入口上方《時間中的地平線》": "The location of the research records...",
  "V75全課實地任務 第 9 行　/　案頭 A 級": "V75 Full field mission Line / Header A",
  "索引PDF文字已讀；未見原圖，不提升等級": "Index PDF text read; no original figure, no upgrade",
- "屯馬綫　/　V17-009　/　V75 資料": "Tumor Line / V17-009 / V75 Information",
+ "屯馬綫　/　V17-009　/　V75 資料": "Tuen Ma Line / V17-009 / V75 Information",
  "作品／圖像內容　《Water Memory》藝術家概念草圖": "A sketch of the artist's concept of Water Memoory",
  "研究與發布狀態　藝術家一手概念資料；不作自由再發布": "Research and publication status. Artists' first-hand concept material; no more free publication.",
  "研究與發布狀態　藝術家一手設計資料；不作自由再發布": "Research and publishing status Artists design information with their own hands; no more free publication",
@@ -4428,7 +4428,7 @@ const englishCopy = {
  "屯馬綫　/　V22-008　/　V75 資料": "Tank line / V22-008 / V75",
  "V22-008　/　V22最後21站深化課堂 第 9 行": "V22-008 / V22 Last 21st stop deepens the classroom line 9",
  "日期及出處　2002-11刊載；低解析度預覽": "Date and source 2002-11; low resolution preview",
- "屯馬綫　/　V22-009　/　V75 資料": "Tumor Line / V22-009 / V75 Information",
+ "屯馬綫　/　V22-009　/　V75 資料": "Tuen Ma Line / V22-009 / V75 Information",
  "昔日竹竿上晾着的衣服，今天竟然用金屬做成。": "The clothes that were hanging on the poles of the past are made today with metal.",
  "V22-010　/　V22最後21站深化課堂 第 11 行": "V22-010 / V22 Last 21st stop deepens the classroom line 11",
  "V22-011　/　V22最後21站深化課堂 第 12 行": "V22-011 / V22 Deepening Classroom at Final 21st Station 12th Line",
@@ -4448,7 +4448,7 @@ const englishCopy = {
  "放大相片　行人隧道接往大水坑站": "Zoom in on the photo. The pedestrian tunnel is going to Tai Shui Hang station.",
  "打開完整照片　行人隧道接往大水坑站": "Open full photo, walk tunnel to Tai Shui Hang station",
  "V22-019　/　V22最後21站深化課堂 第 20 行": "V22-019 / V22 Deepening Classroom at Final 21st Station",
- "屯馬綫　/　V22-020　/　V75 資料": "Tumor Line / V22-020 / V75",
+ "屯馬綫　/　V22-020　/　V75 資料": "Tuen Ma Line / V22-020 / V75",
  "大堂、月台及A/B出口；2024年5月圖": "Lobbys, stations and A/B exits; May 2024",
  "屯馬綫　/　V22-021　/　V75 資料": "Tank Line / V22-021 / V75 Information",
  "Central　/　荃灣綫、港島綫": "Central / Tsuen Wan Line, Hong Kong Island Line",
@@ -4498,7 +4498,7 @@ const englishCopy = {
  "研究與發布狀態　部分支援；照片授權清楚，藝術品權利另核": "Research and release status Partial support; photo authorization clear, art rights separate",
  "可支持的主張　欄杆及仿被單造型，後方雨篷": "Supportable propositions: the railings and imitations are single, rear rain caps.",
  "可支持的主張　站體、道路、行人過路處及前地": "Supportable ideas: station, road, pedestrian crossing and forward.",
- "查看港鐵地磚原照 · IMG51-04 ↗": "Check the MTR bricks. IMG51-04 ⁇",
+ "查看港鐵地磚原照 · IMG51-04 ↗": "Check the MTR bricks. IMG51-04 ↗",
  "V75全課實地任務 第 3 行　/　案頭 A 級": "V75 Full field mission Line 3 / Header A",
  "V75全課實地任務 第 4 行　/　案頭 A 級": "V75 Full field mission Line 4 / Header A",
  "V75全課實地任務 第 5 行　/　案頭 A 級": "V75 Full field mission Line / Header A",
@@ -4834,8 +4834,8 @@ const englishCopy = {
  "日期與權利限制　012024；港鐵圖則，公開重製待核": "Date and rights limitation 012024; MTR chart, publicly recast for approval",
  "延伸對讀　/　中環 · 中環的紅色能告訴你多少": "Extend the read-in-read/ Central Ring",
  "光伏地磚利用日照。只看表面不能判斷當下發電量。": "Photovoltaic bricks use sunlight. The current generation of electricity cannot be judged by the surface alone.",
- "Diamond Hill　/　觀塘綫、屯馬綫": "Diamond Hill / Kwan Tong Line, Dunma Line",
- "鑽石山　/　觀塘綫、屯馬綫": "Diamond Hill / Kwan Tong Line, Dunma Line",
+ "Diamond Hill　/　觀塘綫、屯馬綫": "Diamond Hill / Kwun Tong Line, Tuen Ma Line",
+ "鑽石山　/　觀塘綫、屯馬綫": "Diamond Hill / Kwun Tong Line, Tuen Ma Line",
  "方磚本身沒有變，排列和明暗對比讓站名有了形狀。": "The brick itself remains unchanged, and the alignment and contrasting shape the name of the station.",
  "顯徑站，2023，入口上方連續的彩色玻璃簷篷": "Hin Keng Station 2023, a continuous coloured glass cape above the entrance",
  "油塘站，2023，李慧嫻的人物群像與黃色背景": "Yau Tong Station 2023, Lee Hye-fung's crowd is like a yellow background",
@@ -4898,7 +4898,7 @@ const englishCopy = {
  "研究記錄的位置　·　A1及B2入口《City of Towers》": "The location of the research records, the entry to the City of Towers, A1 and B2.",
  "作者　Exploringlife（Prosperity Horizons）": "Author Exploringlife (Properity Horizons)",
  "作品／圖像內容　《Sense of Green／脈綠》官方作品照片": "Picture of the official work of Sense of Green/Virus",
- "荃灣綫、港島綫、南港島綫、東鐵綫": "Tsuen Wan Line, Port Island Line, Southport Line, East Steel Line",
+ "荃灣綫、港島綫、南港島綫、東鐵綫": "Tsuen Wan Line, Port Island Line, Southport Line, East Rail Line",
  "觀塘綫　/　V18-001　/　V75 資料": "Kwun Tong / V18-001 / V75",
  "同站另一課　/　鑽石山兩代月台的光 →": "Another lesson at the same station / Diamond Hill, light from the two-generation platform",
  "V18-002　/　V18經典與普通車站課堂 第 3 行": "V18-002 / V18 Classroom for Classic and Normal Subway Stations",
@@ -4950,7 +4950,7 @@ const englishCopy = {
  "可見內容　原圖僅見1、2號月台；L6離境、L5入境": "The original diagram is available only at platform 1, 2; L6 departure, L5 entry.",
  "可見內容　B出口附近閘外大堂；可見方向牌、閘機、寬闊通道": "Visible content: exterior lobby near exit B; visible directional signs, gate, wide access",
  "可見內容　A、B出口、長形付費區、月台、升降機連接": "Visible content A, B, rectangular payment areas, stations, elevator connections",
- "東鐵綫、屯馬綫　/　V21-011　/　V75 資料": "East Iron Line, Dunma Line / V21-011/V75 Information",
+ "東鐵綫、屯馬綫　/　V21-011　/　V75 資料": "East Iron Line, Tuen Ma Line / V21-011/V75 Information",
  "Riana HW Chow 的大堂高處圖案局部　/　2024": "Locally located high in the lobby of Riana HW Chow / 2024",
  "可見證據　兩道銀色曲線及球體，背景可見閘機與售票機": "We have two silver curves and a sphere, background to the gate and ticket machine.",
  "可見證據　鏡面波紋、球體、懸掛線；與2021照片一致": "Visible evidence Mirror ripples, sphere, hanger; consistent with 2021 photographs",
@@ -4983,7 +4983,7 @@ const englishCopy = {
  "迪士尼站，2013，月台燈具與列車車窗": "Disneyland Resort Station 2013, Station Lights and Train Window",
  "車公廟站，2024，B 出入口與街道高差": "Che Kung Temple Station, 2024, B exit and exit are very different from the street",
  "2021　/　黃麗貞《大地陶詞》的圓框與玻璃反光": "2021 / The box of the Yellow Liqian \"The Earth Preacher\" and the glass reflection",
- "維基百科用戶-Wpcpey（Wing1990hk） ↗": "Wikipedia Users - Wpcpey (Wing 1990hk) ⁇",
+ "維基百科用戶-Wpcpey（Wing1990hk） ↗": "Wikipedia Users - Wpcpey (Wing 1990hk) ↗",
  "2021　/　Tse Ngan-sum 與青年創作的龍舟圖案": "2021 / Tse Ngan-sum and the Dragon Boat by Youth",
  "2023　/　Danny Lee Chin-fai 的樹形雕塑": "2023 / Danny Lee Chin-fai tree sculpture",
  "何文田站，2016，鍾偉明《祝福・橋》的書法一面": "Ho Man Tin Station, 2016, the philosophies of the \"Blessing Bridge\" of Jong Wei Ming",
@@ -5051,7 +5051,7 @@ const englishCopy = {
  "限制　五條是原工程範圍，不代表今日數量；現時無障礙路線待核。": "Five of the restrictions are in the original scope and do not represent today ' s quantity; barrier-free routes are now open.",
  "Danny Lee Chin-fai 的樹形雕塑　/　2023": "Tree sculptures for Danny Lee Chin-fai / 2023",
  "可見證據　深色柱身與放射狀反光構件；文件描述非付費區": "Visible evidence Dark column and radiometric retrospect; document describing non-payment area",
- "東鐵綫、屯馬綫　/　V21-009　/　V75 資料": "East Iron Line, Dunma Line / V21-009 / V75",
+ "東鐵綫、屯馬綫　/　V21-009　/　V75 資料": "East Iron Line, Tuen Ma Line / V21-009 / V75",
  "可見證據　站名、銘牌、行李雕塑及彩色點狀底面": "Visible evidence. Name of station, sign, luggage sculpture and colored dots.",
  "實際核查內容　袋狀石雕與彩色圖案、旅客及車站設施": "Physical verification of content, bag sculptor and colour pattern, passenger and subway station facilities",
  "可見證據　銀色流線形蝌蚪懸於天花；藍綠圖案環繞": "The evidence is visible. Silver current-forming twilight is hanging over smallpox; the blue green pattern surrounds it.",
@@ -5164,7 +5164,7 @@ const englishCopy = {
  "宋皇臺站，2024，細磚站名柱與月台幕門": "Sung Wong Toi Station, 2024, Lined Brick Station Name Pillar and Station Curtain Gate",
  "鑽石山站，2021，步近柱面，銀亮方磚的排列": "Diamond Hill Station 2021, step towards the pole, silver-lighted bricks.",
  "調景嶺站，2022，黃綠牆板上的書法站名": "Tiu Keng Leng Station, 2022, name of the Quest Station on the yellow green wall plate",
- "紅色柱身，藍色路綫　Qwer132477　/　CC BY 4.0 ↗": "Red column, blue route Qwer132477 / CC BY 4.0 ⁇",
+ "紅色柱身，藍色路綫　Qwer132477　/　CC BY 4.0 ↗": "Red column, blue route Qwer132477 / CC BY 4.0 ↗",
  "作品／影像內容　《Sunshine on Our Quilt》彩色玻璃雨篷": "SUNSHINE ON Our QUILT",
  "可見證據　可見低層住宅立體座椅與背後舊村／高樓拼貼圖像。": "Visible evidence can be found in the lower residential stereo seats and in the image of the old village/highhouse behind them.",
  "近看，前排的人一手放在袋上。後面的人頭上還站着一隻小鳥。": "Looks like the front row guy put his hand on the bag. The back row guy was standing a bird over his head.",
@@ -5175,10 +5175,10 @@ const englishCopy = {
  "可見證據　長幅立面圖呈現攝影拼貼沿牆面及樓梯空間展開的設計關係。": "Visible evidence Long-range floor maps present a design relationship that is collating photographs along walls and stairwell spaces.",
  "V61 圖則追蹤　·　尚未成功讀取原圖；官方系統圖確認有站圖下載": "V61 Tracked by Fig. Not yet read successfully; official system chart confirmed station chart download",
  "一面是跨過多塊橫板的竹枝，另一面可讀到大小不同的「福」。": "On the one hand, the bamboo branch that crosses too many sides, on the other hand, can read \"falsity\" of different sizes.",
- "觀塘綫、屯馬綫　/　V17-012　/　V75 資料": "Kwun Tong Line, Dunma Line / V17-012/V75",
+ "觀塘綫、屯馬綫　/　V17-012　/　V75 資料": "Kwun Tong Line, Tuen Ma Line / V17-012/V75",
  "東涌綫、迪士尼綫　/　V17-013　/　V75 資料": "Tung Chung, Disneyline / V17-013/ V75",
  "研究與發布狀態　直接站體視覺支援；可按CC BY-SA 4.0條款使用": "Direct station visual support; usable under CC BY-SA 4.0",
- "觀塘綫、東鐵綫　/　V17-016　/　V75 資料": "Kwun Tong Line, East Steel Line / V17-016/V75 Information",
+ "觀塘綫、東鐵綫　/　V17-016　/　V75 資料": "Kwun Tong Line, East Rail Line / V17-016/V75 Information",
  "可見證據　可見夏慤花園內的垂直綠色金屬管束及圓形混凝土基座。": "Evidence is visible in the vertical green metal tube and round concrete base in the summer garden.",
  "可見事實　深色馬賽克柱、散落亮色小方磚、白色站名": "It's a fact that you can see, dark-coloured pillars, light-lighted bricks, white station names.",
  "一張把亮點藏在深色柱中，另一張同時出現菱形和長條燈。": "One of them hides the bright spots in the dark column, the other one appears in both a diamond shape and a long strip.",
@@ -5240,7 +5240,7 @@ const englishCopy = {
  "九龍灣站，2024，月台紅柱、上蓋與城市天際線": "Kowloon Bay Station 2024, platform red, top cover and urban antenna",
  "從三個不同車站各選一篇，組成你的 City Zine。只保存在此瀏覽器。": "Select one from each of the three different subway stations, which make up your City Zine. Save it here only.",
  "額外 5 分鐘，模擬費用不變。只抽你列明的站，不假定轉乘路徑。": "The cost of the simulation will remain unchanged for an additional 5 minutes. Only the stations you specify are drawn, without assuming a trans-routing path.",
- "紅牆對面的顯示屏　Qwer132477　/　CC BY 4.0 ↗": "The screen opposite the red wall Qwer132477/ CC BY 4.0 ⁇",
+ "紅牆對面的顯示屏　Qwer132477　/　CC BY 4.0 ↗": "The screen opposite the red wall Qwer132477/ CC BY 4.0 ↗",
  "正面看像一條花邊，轉到簷篷下面，才看清方格沿兩邊鋪開。": "The front looks like a flower, and it turns under the plaque, so the square spreads along the two sides.",
  "可見證據　可見階梯式住宅形態座椅、對應高樓背景及乘客實際坐用情況。": "Visible evidence Visible steps in residential form, corresponding to the background of the high building and actual passenger occupancy.",
  "研究記錄的位置　·　官方只標示宋皇臺站；攝影拼貼在通道": "The location of the research records . Officially only signs the Sung Wong Toi station; the photo collages are posted on the channel.",
@@ -5382,7 +5382,7 @@ const englishCopy = {
  "車站入口彩色玻璃簷篷。未經實地核實，這是螢幕閱讀練習，毋須出行。": "The colour glass cape at the entrance to the subway station is not verified in the field.",
  "2023　/　站外雨篷與鋼架 · 入口環境，未拍到光伏地磚": "2023 / Out of the station, the rain cap and the steel frame . The entrance environment, without light-voltage bricks",
  "荔景站，2021，Naomi Kobayashi《COSMOS》環形線架": "Lai King Station, 2021, Naomi Kobayashi Consmos ring",
- "和合石，年份未載，和合石支線終點舊站，由粉嶺伸出的支線": "♪ And chorus, year unloaded ♪ ♪ and ♪ cucumber endpoint, a feeder from Fanling ♪",
+ "和合石，年份未載，和合石支線終點舊站，由粉嶺伸出的支線": "Former Wo Hop Shek terminus on the branch from Fanling, date unknown",
  "宋皇臺出土文物，年份未載，出土瓦當一，古蹟辦文物近照": "Sung Wong Toi Excavated Antiquities, Unloaded Year, Excavation of Tuwadun I, Recent Antiquities of the Monument",
  "宋皇臺出土文物，年份未載，出土瓦當二，古蹟辦文物近照": "Sung Wong Toi Excavated Antiquities, Unloaded Year, Exodus II, Recent Antiquities of the Monuments of the Monopoly",
  "宋皇臺站，2021，黃麗貞《大地陶詞》的圓框與玻璃反光": "Sung Wong Toi Station, 2021, the box of the Huang Li-jin \"The Tac\" and the glass reflection",
@@ -5444,7 +5444,7 @@ const englishCopy = {
  "研究限制／品質註記　與IMG52-08為同一官方作品頁的配套照片，不是獨立作者來源。": "Research restrictions/quality notes A companion photograph of the same official production page as IMG52-08, not an independent author source.",
  "研究限制　不同作者、不同年份；反光影響辨讀；全尺寸原圖、第三方作品權利及現況待核": "Research restrictions: Different authors, different years; reflective impact resolution; full-scale original maps, third-party rights and status to be verified",
  "可見細節　藍綠色細磚牆、白色中英文站名、地面引導徑；遠處柱有多色橫帶": "The blue green brick wall, the name of the white Chinese and English station, the ground route; the multicoloural strips of the long-range column",
- "研究記錄的位置　·　屯馬綫月台與觀塘綫月台；正常轉乘時觀察": "• The location of the research records • The Tumor Line and the Kwun Tong Line; normal time-to-time observation",
+ "研究記錄的位置　·　屯馬綫月台與觀塘綫月台；正常轉乘時觀察": "• The location of the research records • The Tuen Ma Line and the Kwun Tong Line; normal time-to-time observation",
  "相片中最靠近你的大片綠色來自柱面。單看這塊綠，還未讀到列車往哪裏去。": "The greenest piece of the picture comes from the pole. Look at the green one alone, it's not yet read where the train is going.",
  "作者／來源　Luvoedai GOAEFUOOKA／Wikimedia Commons": "Author/source Luvoedai GOAEFOUOKA/Wikimedia Commons",
  "從對街看，站體與馬路並排延伸。行人如何從這一邊過去，相中看不全。": "The way the walker goes through the street is not entirely clear.",
@@ -5741,7 +5741,7 @@ const englishCopy = {
  "2003年工程報道記錄沙田圍至第一城段因跨越繁忙道路及建築，採用預製節段平衡懸臂施工，減少交通影響。": "The 2003 project report records Sha Tin Wai to the first city section reduced the impact of traffic by moving across busy roads and buildings and balancing the work with the prefabricated sections of the arm.",
  "一張見到站下柱列，另一張拍到跨過車流的橋身。只看這兩張完工照，無法判定哪一節用了平衡懸臂法。": "One saw the sub-station column and the other shot the bridge across the stream. It was impossible to determine which section was balanced with a strangulation.",
  "路政署2004年記錄大水坑站配套行人隧道工程。地面道路與鐵路的布局令步行接駁成為設計的一部分。": "The Road Department records in 2004 that Tai Shui Hang Station is a part of the construction of pedestrian tunnels.",
- "讀完一個故事，按「收藏這堂課」，就會收到一張文化車票。集齊三個不同車站，便能編成自己的香港小誌。": "Read a story, and press the \"Separate this Class\" and get a cultural ticket.",
+ "讀完一個故事，按「收藏這堂課」，就會收到一張文化車票。集齊三個不同車站，便能編成自己的香港小誌。": "Select “Save this lesson” to get a ticket. Save lessons from three different stations to create your own Hong Kong zine.",
  "從尖沙咀的黑黃站名，到九龍站上方的廣場。人在地下，怎樣認出自己身在何處？": "From the name of the black yellow station of Tsim Sha Tsui to the square above the Kowloon station. How can people recognize themselves under the ground?",
  "顯示屏上的終點改為堅尼地城。港島綫向西延伸後，上環成了途中一站，方向資訊也跟着改變。": "The end of the display screen is Kennedy Town. After the Island Line is extended west, Sheung Wan is a stop in the way, and the directional information changes.",
  "港島綫西延通車那天，上環成了中途站。從中環上車的人，可以一直坐到堅尼地城。": "Sheung Wan became a stopway on the day of the Western Rover. The person who got in the middle circle could sit until Kennedy Town.",
@@ -7551,3 +7551,233 @@ const focusEnglish = {
 
 Object.assign(editedCopy,{'站台盲盒課堂':'Mystery Stop Classroom','站間　/　獨立文化學習計劃':'Between Stops · Independent cultural learning project'})
 Object.assign(editedCopy,{'香港車站故事':'Hong Kong Station Stories'})
+Object.assign(editedCopy,{'已收藏車站':'Saved stations','重溫收藏':'Revisit a saved story','第一站，從這裏開始':'Start your first story','繼續閱讀':'Continue reading'})
+Object.assign(editedCopy,{'列印車票':'Print ticket'})
+Object.assign(editedCopy,{'色彩地圖':'Station colours','全螢幕':'Full screen','退出全螢幕':'Exit full screen','近似色':'Approximation'})
+
+Object.assign(editedCopy,{'從符合條件的實拍課堂中抽取，優先選擇未收藏的課堂。':'Draw from matching photo lessons. Unsaved lessons come first.'})
+
+Object.assign(editedCopy,{
+  "你留下的資料": "Your data on this device",
+  "手記、行程條件、草稿及小誌只保留在這個瀏覽器，換裝置不會自動同步。清除前可先匯出手記。": "This browser stores your notes, route preferences, drafts and zine locally. They do not sync across devices. You can export your notes before clearing your data.",
+  "一座流動的公共設計課堂": "A design classroom on the move",
+  "每天趕車，有多少次你抬頭認出一個站，卻說不出它為何讓你記住？我們從年輕人平日少留意站內設計的訪談線索出發，邀請 18 至 26 歲香港青年再看一次。": "How often can you recognise a station at a glance but struggle to say what makes it memorable? In interviews, young people told us how easily station design goes unnoticed. Between Stops invites Hong Kong residents aged 18 to 26 to take a second look.",
+  "打開盲盒，從一張實拍和一段地方故事認識車站，再放大相片細讀設計。三站手記可以編成自己的城市小誌。這份體驗能否讓人更認識香港，仍需要使用者測試。": "Draw a station, discover a local story and zoom in on a photograph to see how the design works. Turn notes from three stations into your own city zine. We still need to test how this experience shapes what people learn about Hong Kong.",
+  "從資料到現場，還差多遠？": "What can we verify from the research?",
+  "V75 記錄 98 個站、102 課。案頭證據分級為 A 級 92 課、B 級 7 課及 C 級 3 課。圖鑑的 A 建築、B 歷史、C 藝術是另一種內容分類。": "The V75 catalogue covers 98 stations and 102 lessons. Evidence grades reflect the available research. There are 92 grade A lessons, seven grade B and three grade C. In the gallery, the letters A, B and C indicate architecture, history and art respectively.",
+  "102 課均可直接閱讀設計故事和看圖解讀。101 課有對應的實拍觀察，顯徑的太陽能地磚另用入口環境照及原理示意。部分照片只交代環境，歷史和施工方法另據文獻。研究表中的影像關聯包括背景資料。62 站有歷史站圖記錄。全數尚待現況、閘區、時間、共融路徑、教材與發布權利等驗收。沒有連接即時營運資料，實地推薦維持關閉。": "All 102 lessons include a design story and visual analysis. Of these, 101 feature photographs of the subject. The Hin Keng solar paving lesson uses an entrance photograph and a diagram. Some images provide context, with historical and construction details drawn from published sources. The archive includes historical plans for 62 stations. Site conditions, paid areas, timings, accessible routes, materials and publication rights await verification. This guide offers online exploration without live service data or on-site recommendations."
+})
+// Each row follows the lesson number within its V75 series.
+const fieldQuestions = {}
+function questionSeries(series,rows){
+ rows.trim().split('\n').forEach((row,index)=>{
+  const id=series+'-'+String(index+1).padStart(3,'0')
+  const [zh,en]=row.split('|')
+  fieldQuestions[id]=zh
+  editedCopy[zh]=en
+ })
+}
+questionSeries('V17',`
+從簷下退到街邊，玻璃上的方格怎樣合成一張被單？|Step back from the canopy. When do the glass squares become a quilt?
+如果上蓋擋住陽光，地面和燈箱會怎樣互相影響？|How would a shaded floor affect the light box?
+坐下時，哪一部分樓房會被身體遮住？站起來再看呢？|Which parts of the buildings would a seated passenger hide?
+沿着屋頂橫移視線，哪裏像從一戶走進一條街？|Follow the roofline. Where does a single home become a street?
+若你要停下來看展，站在哪裏較少阻礙橫過大堂的人？|Where could you pause to look without blocking people crossing the concourse?
+遮住半邊圓框，蝴蝶和波濤還像在同一件器物上嗎？|Cover half the rim. Do the butterfly and waves still look like part of one vessel?
+先看手勢，再看頭頂。哪個細節令候車的人有了性格？|Look at the hands, then overhead. Which detail gives the waiting figure character?
+抽走漸變色，你還能沿着作品讀出跑道的方向嗎？|Without the gradient, what still suggests the direction of a runway?
+把一格放大再退後。家用物件怎樣變成一戶人家的線索？|Zoom out from one square. How does an object stand for a household?
+沿着兩片水面找明暗交界，波浪的形狀在哪裏最清楚？|Where do changes in brightness make the waves easiest to see?
+把低垂和揚起的帆連起來，你想像中的風往哪裏走？|Connect the low and raised sails. Which way do you imagine the air moving?
+掉頭再走一次，哪一面被橫板遮住了？|Turn back. Which face of the slats disappears?
+從外面的弧架望回站內，光從哪裏進來？|Compare the outside frame with the interior. Where does daylight enter?
+只看船腹和只看船端，哪一處更能看出交疊？|Where is the overlap clearer, at the ends or the hulls?
+分別從兩個入口走近，作品會先出現在你哪一側？|Which side comes into view first at each entrance?
+把視線移過直條，線條在哪裏中斷又接上？|Follow the line across the bars. Where does it break and reappear?
+遮住深色底座，綠條的高低起伏還明顯嗎？|Hide the dark base. How clearly can you see the rise and fall of the green strips?
+`)
+questionSeries('V18',`
+由扶梯走向幕門，你會在哪裏再次遇到同一組色帶？|Where do the bands of colour reappear on the way to the platform doors?
+放大菱形的斜邊，哪幾塊方磚接成一級？|Zoom in on a diagonal. How do square tiles make a step?
+比較柱上的亮點和頂上的長線，哪一個更容易引導視線向前？|Which draws your gaze forward, the spots on the column or the overhead lines?
+把兩種底色都轉灰，哪一組字仍能在遠處辨認？|In greyscale, which lettering can you still read at a distance?
+兩個年份的照片裏，先認出的是字形還是黃色？|Across the two years, do you recognise the lettering or yellow first?
+把磚縫放大再縮小，甚麼時候綠色開始連成一片？|When do the joints disappear into a continuous green surface?
+如果用柱面的綠色找車，你會選到荃灣綫嗎？|Would choosing a line by the green column lead you to the Tsuen Wan Line?
+從大堂柱列到月台閘門，你認為哪裏要改變高度？|Between the concourse columns and platform gates, where do you change level?
+跟着扶梯往上看，甚麼線索提示你已經到達月台層？|What tells you the escalator has reached platform level?
+把上蓋縮回全景，哪一段路可以一直在簷下走？|Zoom out. How far can you follow the covered route?
+從近到遠數支柱，柱與柱之間留下甚麼空間？|Follow the supports into the distance. What fits between them?
+如果拿走梯道，哪一段跨越車道的路會斷開？|Without the stairs, which part of the crossing loses its connection?
+把視線由瓦面移到紅柱，哪個輪廓最容易讓你想到廟宇？|From roof tiles to red columns, which outline suggests a temple?
+降低色彩後再縮小站名，黑字靠甚麼留在視野裏？|Remove colour and shrink the lettering. What keeps it legible?
+牆面告訴你在哪一站，哪一條窄色帶告訴你正乘哪條綫？|The wall identifies the station. Which narrow stripe identifies the line?
+`)
+questionSeries('V19',`
+從外皮轉到切面，哪一面把觀看的人也放進作品？|Which surface brings the viewer into the work?
+如果拿走年份，還有甚麼能區分照片的年代？|Without dates, what else puts the photographs in time?
+用電車作尺度，樓房邊線怎樣改變街道的深度？|Use the tram for scale. How do the building edges create depth?
+西延前後，同一月台的方向牌要換掉哪個地名？|Which destination changes on the same platform after the extension?
+先找紅色的士，再找黃衣人物。哪一處令你看出街道的尺度？|Compare the red taxi and the figure in yellow. What gives the street its scale?
+趕着轉車時，你會先讀地名還是方向？|In a hurry, do you read the place name or direction first?
+去掉暖色，站名筆畫與牆面仍有多大明暗差？|Without the warm colour, how distinct are the characters from the wall?
+把弧線放大，細磚在哪裏轉了方向？|Zoom in on the curve. Where do the tiles turn?
+扶梯是一條斜線，旁邊的曲線怎樣改變你的視線？|How does the curve beside the escalator redirect your gaze?
+紅帶與直線相交時，哪一條線讓你覺得畫面在移動？|At the intersection, which line creates a sense of motion?
+換個站位，哪些倒影會跟着你改變？|If you move, which reflections would change?
+柱身遮住多少梯級？貼紙在這個角度能否看清？|How many steps does the column hide? Can you see the sticker?
+從圓心移向尖瓣，哪個形狀在重複？|Move from the centre to the pointed petals. Which shape repeats?
+眼鏡與紅衣的前後關係如何形成景深？|How do the glasses and the red figure establish depth?
+從近牆退到月台另一端，紋理何時變成長帶？|Step back. When does the texture become a continuous band?
+`)
+questionSeries('V20',`
+在橋上直走和回頭看，兩側展品各在哪裏進入視野？|Which exhibits come into view as you cross the bridge and turn back?
+沿花心的一條裂紋走到外緣，它在哪裏變成花瓣？|Trace a crack from the centre. Where does it become a petal?
+把亮部壓暗，金屬還像濺起的水花嗎？|Soften the highlights. Does the metal still look like splashing water?
+把鳥籠拼回去，白鳥在哪一種背景上更容易辨認？|Reassemble the cages. Which background makes the white bird clearer?
+由貨櫃望向樓房，哪一道浪把海面帶進街區？|Which wave connects the containers to the buildings?
+遮去中心的光，外圈的細線還能引導視線向內嗎？|Without the central light, do the lines still draw your eye inward?
+跟着扶手轉彎，哪一塊畫板先離開視野？|Follow the handrail around the bend. Which panel disappears first?
+把暖色轉灰，柱面還會令你想到站名嗎？|In greyscale, does the column still evoke the station name?
+只剩半圈壺柄時，你能想像壺身的位置嗎？|Can you place the pot from its handle alone?
+在藍色窗格間數樓層，哪一組色塊幫你分出上下？|Which blocks of colour separate the floors between the blue windows?
+退後看樹冠，哪一刻小磚開始連成枝葉？|Step back. When do the tiles resolve into foliage?
+沿銀弧望向天花，弧線哪裏最像在游動？|Follow the silver curve overhead. Where does it suggest movement?
+如果遮去白柱，金翅看起來離地有多高？|Hide the white column. How high do the wings appear?
+從龍頭移向鳥影，水紋怎樣把兩者連在一起？|How do the ripples connect the dragon and the bird?
+兩個出口的枝條和剪影，怎樣幫你記住回程？|How might branches and silhouettes help you remember the way back?
+短梯在哪裏結束？扶手有沒有給你第二個提示？|Where do the steps end? Does the handrail give a second cue?
+由街道走進入口，何時才看得見扶梯的方向？|When does the escalator direction become visible from the street?
+退到讀不到細字的距離，紅格和金格還留下甚麼圖案？|When the text becomes too small to read, what pattern remains?
+`)
+questionSeries('V21',`
+站在上層欄邊，能否先看清下層的行走方向？|Can you see where to walk downstairs from the upper railing?
+以高樓的垂直線作參照，步行軸把你帶往哪裏？|Use the towers as reference points. Where does the walkway lead?
+順着左側步道看，哪一段有光也有遮蓋？|Which stretch of the path offers both light and shelter?
+深色樹幹和銀色枝葉，哪一部分先從背景浮出來？|Which stands out first, the dark trunk or silver leaves?
+比較近圓和遠圓，哪一個變化讓你感到距離？|What difference between the circles suggests distance?
+圓燈和鋼架各自在哪個高度重複？|At what heights do the lamps and frames repeat?
+假如手推車移到通道中央，誰最先需要繞路？|Who would need to detour if the trolleys moved to the centre?
+想像散場人群湧入，中央留白可以怎樣分流？|How could the open centre help a crowd leaving an event?
+遮住提手後，箱身的哪個輪廓仍能讓你認出行李？|Without handles, which outlines still suggest luggage?
+從圓頭讀到尾端，哪一邊像在向前跑？|From the round head to the tail, which way does the form move?
+透過翼上的孔能看見甚麼？實心部分又遮住甚麼？|What can you see through the wings that the solid body hides?
+從燈帶移向紫柱，哪一處指方向，哪一處認位置？|Which signals direction and which anchors your position?
+把色彩調低，黃褐表面還剩下甚麼紋理？|What texture survives when the yellow-brown colour fades?
+石上的金葉與頭頂的綠葉要從甚麼角度看？|How does your viewing angle change between gold and green leaves?
+銀波在哪裏停下，圓球又如何延續節奏？|Where does the wave stop and how do the spheres continue its rhythm?
+由方形燈組往下看，哪片空間容得下候閘的人？|Look below the square lights. Where could a queue form?
+`)
+questionSeries('V22',`
+只看箭嘴和只看框線，你各自知道應該做甚麼？|What does the arrow tell you that the queue markings do not?
+縮小「大學」二字，哪個筆畫最先與藍底混在一起？|Shrink the lettering. Which stroke first blends into the blue?
+把簷口以下遮住，還看得出車站旁的日常活動嗎？|Hide the stalls. What traces of everyday life remain?
+沿兩排欄杆走，在哪裏可以改變方向？|Follow the railings. Where could you change direction?
+先看紅花再看坐騎，哪一處讓你放慢視線？|Which holds your eye longer, the flower or the mount?
+低頭只看欄邊，會錯過頭頂哪一個方向提示？|Following the railings alone, what overhead direction would you miss?
+從近處弧面退到全景，哪條曲線仍能辨認？|Which curve remains recognisable from a distance?
+把支柱的位置對回明渠，水道和街道各需要甚麼空間？|Compare the supports and channel. What space does each route need?
+從下垂的衣物猜風向，有甚麼證據仍然欠缺？|What evidence would you need to infer wind direction from the laundry?
+只讓車門外的柱子出現一瞬，磚紅色幫你記住甚麼？|What can you recall from a brief glimpse of the brick-red column?
+由海旁走向巴士，你會用哪一座建築定方向？|Which building would guide you from the waterfront to the buses?
+放大百葉之間的空隙，再退後看整片橙色立面。哪個尺度看得到開口？|At what distance do gaps in the orange louvres disappear?
+沿地紋一直走，會在哪裏錯過側面的岔口？|Where might following the floor pattern take you past a side turn?
+只看箭嘴，你能預先知道前方有梯級嗎？|Does the arrow alone prepare you for the steps?
+把車流想像成一條帶，支點落在哪裏才不會切斷它？|Where can supports stand without interrupting traffic?
+相鄰兩個白色三角形共用哪一條邊？|Which edge do neighbouring white triangles share?
+比較兩站的外殼，哪一處讓你看得見橋外？|Which enclosure gives you a view beyond the bridge?
+把地面引導徑和上方指示連起來，兩者在哪裏交接？|Where do the floor path and overhead signs meet?
+若轉角遮住白色拱頂，你會在哪裏需要下一塊藍牌？|If the arch disappears around a bend, where would you need another sign?
+沿引導線走向扶梯，想改搭升降機時應在哪裏分流？|Where would you need a choice between the escalator and a lift?
+車道文字和巴士位置，分別幫助哪一種使用者？|Who relies on road markings and who looks for the bus itself?
+`)
+Object.assign(editedCopy,{
+ '讀懂這個設計':'How the design works','掉頭看另一面':'Turn around','從局部到並排':'Compare details','拉遠至全景':'Zoom out','還原照片':'Reset photo','只看明暗':'Remove colour','明暗對比':'Contrast',
+ '回程讀到「福」。兩面橫板讓方向成為讀字的條件。':'On the return journey the slats reveal 福, a blessing. Your direction changes what you can read.',
+ '去程看見竹。把「竹」和「福」用廣東話連讀，試着聽出祝福。':'On the way out you see bamboo. In Cantonese, 竹 and 福 together sound like a blessing.',
+ '亮邊和暗面愈接近，水花的立體感愈弱。這裏調整的是照片對比。':'As the highlights and shadows converge, the splash looks flatter. This control changes photographic contrast.',
+ '當字和底色接近同一明度，站名便很難讀。試試恢復對比，再單獨移除色彩。':'Similar brightness makes the letters harder to read. Restore contrast, then remove colour alone.',
+ '留意最亮和最暗的地方相隔多遠。':'Compare the lightest and darkest areas.',
+ '中環四號月台的方向牌':'Direction signs on Central Platform 4','拍攝角度不同，請比較終點站名。':'The camera angles differ. Compare the destinations.','比較兩個年代':'Compare years',
+ '2014 年，西行終點是上環。':'In 2014 the westbound destination was Sheung Wan.',
+ '2024 年，西行終點是堅尼地城。':'In 2024 the westbound destination was Kennedy Town.',
+ '西延改變了終點，乘客在同一個月台讀到新的方向。':'After the extension, passengers on the same platform saw a different destination.',
+ '拼回油麻地的鳥籠':'Rebuild the cages at Yau Ma Tei','點選兩格交換位置，沿鳥籠的線條接回照片。':'Select two squares to swap them. Follow the lines of the cages to reconstruct the photograph.',
+ '查看完整照片':'View full photo','線條接起來，鳥籠便從小色塊中浮現。回到黑白對照，看看哪隻白鳥的輪廓更清晰。':'The cages emerge as the lines connect. Switch to greyscale and compare the outlines of the white birds.',
+ '加上遮蔭':'Add shade','移開遮蔭':'Remove shade','遮蔭會減少直射光，光伏發電量也可能下降。這是原理示意，實際供電量還受天氣和設備影響。':'Shade reduces direct sunlight and may reduce generation. This diagram illustrates the principle. Weather and equipment also affect output.',
+ '讓陽光再次照到步道，看看光能如何轉成電能。':'Let sunlight reach the path again and follow its conversion to electricity.'
+})
+Object.assign(editedCopy,{
+ '顯徑站入口環境，未拍到光伏地磚':'Hin Keng entrance. The photovoltaic paving is outside the frame.',
+ '顯徑　/　光伏原理示意 · 非實拍':'Hin Keng · Solar power diagram',
+ '陽光落在可供步行的光伏地磚上。':'Sunlight reaches the photovoltaic paving beneath passengers’ feet.',
+ '追蹤電力去向 →':'Follow the electricity →',
+ '重新看日光如何落在地面':'Return to sunlight',
+ '地磚把光能轉成電能，供燈箱使用。':'The paving converts light into electricity to power the light box.',
+ '查看港鐵地磚原照 · IMG51-04 ↗':'MTR photograph of the paving ↗',
+ '查看港鐵地磚原照 · IMG51-04':'MTR photograph of the paving',
+ '展櫃位置與步行路徑':'Display cases and walking routes',
+ '沿牆展櫃':'Along the wall','假設改放中央':'Try the centre','假設分成兩組':'Try two groups',
+ '照片所見的展櫃沿牆排列，停下來的人可以留在大堂一側。':'In the photograph the cases line the wall. Visitors can linger along one side of the concourse.',
+ '把展櫃移到中央，直行路徑要繞開它。這只是另一種布局的推演。':'In this hypothetical layout, people walking straight ahead would have to go around the central display.',
+ '兩組之間留下橫向通道，觀眾也可能在通道交會。哪裏最容易互相等候？':'Two groups leave a crossing between them. Where might visitors have to wait for others to pass?'
+})
+Object.assign(editedCopy,{
+ '選擇三個不同車站':'Choose three different stations','收藏更多車站，完成三站小誌。':'Save more stations to complete your three-stop zine.',
+ '在列印視窗選「另存為 PDF」，紙張選 A4，關閉頁首及頁尾。':'Choose Save as PDF, select A4 and turn off headers and footers.',
+ '封面':'Cover','後記':'Afterword','站間　／　香港車站手記':'Between Stops · Hong Kong field notes',
+ '相片未能載入，請重新開啟預覽。':'A photograph could not load. Please reopen the preview.',
+ '列印 / PDF':'Print / PDF','左右對讀':'Side by side','攝影大圖':'Full-width photo','預覽小誌':'Preview zine','私人草稿':'Private draft','三站已齊，可以預覽。':'Three stops selected. Your preview is ready.'
+})
+
+Object.assign(editedCopy,{
+  "再次探索": "Explore again",
+  "的設計故事": "design story",
+  "感興趣的故事": "Story theme",
+  "← 返回": "← Back",
+  "← 上一步": "← Previous step",
+  "← 隨機盲盒": "← Random draw",
+  "明暗對比、導向": "Contrast and wayfinding",
+  "往輕鐵的轉乘通道": "Passage to Light Rail",
+  "← 車站圖鑑": "← Station guide",
+  "動感清晨、轉乘改造": "Morning in Motion and interchange improvements",
+  "荃灣西 →": "Tsuen Wan West →",
+  "拉近看局部，拉遠看全景": "Zoom in for detail or out for context.",
+  "黃竹坑天橋上的黃竹和鷺鳥": "Yellow bamboo and egrets on the Wong Chuk Hang footbridge",
+  "和合石，年份未載，和合石支線終點舊站，由粉嶺伸出的支線": "Former Wo Hop Shek terminus on the branch from Fanling, date unknown",
+  "V75　／　98 站 · 102 課。每堂課的證據記錄可在站頁展開。「相片探索」使用對應的歷史實拍。顯徑的光伏地磚課提供原理示意及港鐵原照連結。歷史及工程課在圖說交代照片所見，在設計故事中引述文獻。影像館另收車站環境照。作品權利與攝影授權分開處理，僅供本機研究。卡片以版面裁切顯示，點開可看全圖。攝影作者、授權及原始檔案頁見每張照片下方，照片沿用其各自授權。補充環境照片不改變 V75 的分級。": "V75 covers 98 stations and 102 lessons. Expand each research panel for evidence. The Hin Keng solar paving lesson uses a diagram and links to the MTR photograph. Some images show context only. Historical and construction details come from documentary sources. Additional views do not change evidence grades. Open a photograph to see the full frame. See each caption for credits, licensing and original files. Artwork and photograph rights are separate."
+})
+Object.assign(editedCopy,{
+ '哪一件生活用品最能代表你的家？':'Which everyday object reminds you most of home?',
+ '由小塊材料拼成的大畫面，如何保留原來的故事？':'How can small pieces preserve the story of a neighbourhood?',
+ '點站名排除或加入。按站序示意，分支轉乘及出閘要求須另核。':'Tap a stop to include or exclude it. Check branch transfers and gate requirements separately.',
+ '步行接駁 · 閘區及車費另核':'Walking connection · Check gates and fares separately',
+ '從尖沙咀的黑黃站名，到九龍站上方的廣場。人在地下，怎樣認出自己身在何處？':'From black lettering on yellow at Tsim Sha Tsui to the plaza above Kowloon Station, what helps you find your bearings underground?',
+ '想多走一步？':'Want to explore further?','試排一段探索行程':'Plan a detour','比較閘內順路與出閘深度探索，試算時間和預算。僅供模擬。':'Compare a stop inside the gates with a longer visit outside. Times and costs are simulated.',
+ '車站設計的緣由':'Why the station was designed this way','車站大堂 · 沿牆展覽區':'Concourse · Displays along the wall',
+ '平面示意　／　黃塊為展櫃，虛線為假設路徑':'Plan view · Yellow blocks show cases. Dashed lines suggest possible routes.',
+ '01 沿牆展櫃':'01 Along the wall','02 假設改放中央':'02 Try the centre','03 假設分成兩組':'03 Try two groups',
+ '01　／　同一張照片的兩處細節':'01 / Two details in one photograph','02　／　同一張照片的兩處細節':'02 / Two details in one photograph',
+ '逐張查看照片與出處':'Browse photographs and credits','車站英文名稱和站序 · MTR ↗':'MTR station names and stop sequences ↗',
+ '政府公報・西延通車 ↗':'Government announcement · West Island Line opening ↗','香港工程師學會・西港島綫 ↗':'Hong Kong Institution of Engineers · West Island Line ↗','港鐵・城果 ↗':'MTR · 城果 ↗',
+ '等車的人　Hokachung　/　CC BY 3.0 ↗':'Waiting for a train · Hokachung / CC BY 3.0 ↗',
+ '紅牆對面的顯示屏　Qwer132477　/　CC BY 4.0 ↗':'Display opposite the red wall · Qwer132477 / CC BY 4.0 ↗',
+ '紅色柱身，藍色路綫　Qwer132477　/　CC BY 4.0 ↗':'Red column, blue line · Qwer132477 / CC BY 4.0 ↗',
+ 'Wikimedia Commons 實拍，轉為 WebP、縮放及局部取景，部分疊加文字。':'Wikimedia Commons photographs were resized, cropped or converted to WebP. Some include text overlays. ',
+ 'V18-015、V19-004、V19-001　歷史相片只反映當日情況。上環改建前後圖仍待補證。獨立學習試作，未經實地及發布驗收。':'V18-015, V19-004 and V19-001 show conditions on the dates photographed. Before-and-after plans for Sheung Wan still require verification. This independent learning project awaits field and publication review.',
+ '選擇手記':'Choose notes','小誌題名':'Zine title','三站之間':'Between Three Stops','跨站對讀':'Compare stations',
+ '第一次來站間？':'New to Between Stops?','探索指南':'How to explore','略過引導':'Skip guide','開始抽站':'Draw a stop','下一步':'Next','上一步':'Back',
+ '從一張相片出發':'Start with a photograph','先猜猜這是哪一站。打開車門，看看局部如何連成全景。':'Guess the station from a detail. Open the doors to see the whole scene.',
+ '換個角度看設計':'Look again','在設計觀察室放大相片，試試並排比較或調整色彩，再展開解說。':'In the photo lab, zoom in, compare views or adjust colour. Open the explanation to see how the design works.',
+ '把三站編成一本小誌':'Make a three-stop zine','讀完按「收藏這堂課」。集齊三個不同車站，就能署名、排版和匯出 PDF。手記保存在這個瀏覽器。':'Select “Save this lesson” after reading. Collect three stations to design, sign and print your zine as a PDF. Notes stay in this browser.',
+ '試讀尖沙咀':'Try Tsim Sha Tsui','如何開始探索':'Open the guide','更多車站故事':'Explore more stations','編輯我的小誌':'Create my zine',
+ '第一張車票已收藏':'First ticket saved','再收藏一站，就能編小誌':'One more station to start your zine','三站已齊':'Your zine is ready to edit'
+})
+
+Object.assign(editedCopy,{'油塘這群人為甚麼一直坐着？點相片讀故事，或抽一站，從局部猜猜下一站。':'Why do these figures at Yau Tong stay seated? Tap the photo for their story, or draw a stop and guess it from a detail.'})
+Object.assign(editedCopy,{
+ '分享這堂課':'Share lesson','分享站間':'Share Between Stops','連結已複製':'Link copied',
+ '離線閱讀':'Read offline','下載 215 張照片、特輯及香港街道圖，約 62 MB。瀏覽器可在空間不足時移除快取。':'Save 215 photographs, feature images and the Hong Kong street map (about 62 MB). Your browser may clear the cache if space runs low.',
+ '下載離線資料':'Download offline pack','離線相片與地圖已備妥':'Photos and map ready offline',
+ '請檢查網絡及剩餘空間，重新整理後再試。':'Check your connection and available storage, then refresh and try again.'
+})

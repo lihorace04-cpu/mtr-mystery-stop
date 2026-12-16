@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s), main=$('main')
 const photos=['old','new','pillar'],titles=['等車的人','紅牆對面的顯示屏','紅色柱身，藍色路綫']
 const A=(p,t,c='link')=>'<a href="#'+p+'" class="'+c+'">'+t+'</a>', C=(p,t)=>A(p,t,'cta'), B=(id,t,c='link')=>'<button id="'+id+'" class="'+c+'">'+t+'</button>'
 const ext=(url,t)=>'<a target="_blank" rel="noopener" href="'+url+'">'+t+' ↗</a>'
-const img=(i,c='')=>'<img class="'+c+'" src="'+photos[i]+'.webp" alt="'+titles[i]+'">'
+const img=(i,c='')=>'<img loading="lazy" decoding="async" class="'+c+'" src="'+photos[i]+'.webp" alt="'+titles[i]+'">'
 const credit=i=>i?'Qwer132477　/　CC BY 4.0':'Hokachung　/　CC BY 3.0'
 const date=i=>i?'2024.06.30':'2014.01.09'
 const source=i=>'https://commons.wikimedia.org/wiki/File:'+(i?'Central_Station_Island_Line_platforms_2024_06_part'+(i===1?4:1)+'.jpg':'MTR_CEN_(24).JPG')
@@ -98,7 +98,12 @@ function collection(){
   $('.firstIssue').nextElementSibling.hidden=true
   main.insertAdjacentHTML('beforeend','<h2>從一個細節開始</h2><div class=cards>'+['調景嶺','何文田','油麻地'].map(card).join('')+'</div>')
  }
- filterShelf();const drafts=all.filter(r=>read('draft-'+r.id,null))
+ if(count){
+  const progress=count===1?'第一張車票已收藏':count===2?'再收藏一站，就能編小誌':'三站已齊'
+  const next=count>=3?A('zine','編輯我的小誌','ticket'):A('draw','更多車站故事','ticket')
+  $('.shelf').insertAdjacentHTML('beforebegin','<div class="zineStep"><b>'+progress+'</b>'+next+'</div>')
+ }
+ filterShelf();ticketIndex();const drafts=all.filter(r=>read('draft-'+r.id,null))
  if(drafts.length)main.insertAdjacentHTML('beforeend','<h2>繼續草稿</h2>'+drafts.map(r=>A('read-'+r.id,r.n+'　/　'+esc(r.title),'item')).join(''))
  if(read('featureDraft75',''))main.insertAdjacentHTML('beforeend',A('edit','繼續中環特輯草稿'))
  if(count>=3&&!z.ids.length){
@@ -113,18 +118,130 @@ function collection(){
  }
  }
  function book(){
- document.body.className='light'
- main.innerHTML='<article>'+topbar('saved','CITY ZINE　/　私人草稿')+'<h1>'+esc(z.title)+'</h1><input id=name maxlength=40 aria-label="小誌題名" value="'+esc(z.title)+'"><p>'+ (3-z.ids.length?'還差 '+(3-z.ids.length)+' 個不同車站。':'三站已齊，可以預覽。')+'</p>'+z.ids.map((id,i)=>'<section class="chapter postcard">'+plate(row(id),'',id==='feature'?0:studyFor(row(id)).steps[0].pic)+'<small>0'+(i+1)+'　/　'+row(id).n+'</small><h3>'+esc(id==='feature'?'上環以後':row(id).title)+'</h3><p class=memo>'+esc(entries[id].obs)+'</p><p>'+esc(entries[id].lesson||row(id).story)+'</p>'+(id==='feature'?'':'<p class=inkReading>'+esc(essays[id][1])+'</p>')+'<p class=memo>'+esc(entries[id].text)+'</p><em>'+esc(entries[id].kind||'數碼手記')+'　/　'+row(id).id+'</em>'+ext(ref(id),'來源')+'　'+(i?B('up'+i,'↑ 上移'):'')+'　'+B('cut'+i,'移出')+'</section>').join('')+'<textarea id=compareNote maxlength=500 placeholder="三個站，有甚麼相同與不同？" aria-label="跨站比較">'+esc(z.thought)+'</textarea>'+actions(A('saved','選擇手記'),z.ids.length===3?B('preview','預覽小誌','cta'):'')+'</article>'
- if(z.ids.length===0)$('#name').insertAdjacentHTML('afterend','<p>在收藏館選擇三個不同車站的手記，從一個共同的細節開始。'+A('saved','前往收藏館')+'</p>');if(z.ids.length>=2)$('#name').insertAdjacentHTML('afterend','<h3>跨站對讀</h3><div class=compareGrid>'+z.ids.map(id=>'<div><small>'+row(id).n+'</small><p>'+label(row(id))+'</p><p class=memo>'+esc(entries[id].obs)+'</p></div>').join('')+'</div><p>'+(new Set(z.ids.map(id=>row(id).track)).size>1?'從一處看得見的細節，到一段地方記憶，這幾站怎樣各自說出香港的故事？':'哪個細節回應了相似的需要？各站用了甚麼方法？')+'</p>')
- $('#name').oninput=()=>{z.title=$('#name').value||'三站之間';$('h1').textContent=z.title;put('zine75',z)}
- $('#compareNote').oninput=()=>{$('#compareNote').setCustomValidity('');z.thought=$('#compareNote').value;put('zine75',z)}
- z.ids.forEach((id,i)=>{if(i)$('#up'+i).onclick=()=>{z.ids.splice(i-1,0,...z.ids.splice(i,1));put('zine75',z);book()};$('#cut'+i).onclick=()=>{z.ids.splice(i,1);put('zine75',z);book()}})
- configureBook(row)
- if($('#preview'))$('#preview').onclick=()=>{if(!z.thought.trim()){$('#compareNote').setCustomValidity('請先寫下一個三站之間的關聯或提問。');$('#compareNote').reportValidity();return}let text=z.title+'\n私人數碼小誌 · V75\n\n'+z.ids.map(id=>row(id).n+'　'+row(id).id+' '+ref(id)+'\n'+(entries[id].lesson||row(id).story)+'\n'+entries[id].obs+'\n'+entries[id].text).join('\n\n')+'\n\n'+z.thought
- bindIssue(row,book,text)}
+  if(!z.customTitle&&['三站之間','Between Three Stops'].includes(z.title))z.title=read('mtr-language','zh-HK')==='en'?'Between Three Stops':'三站之間'
+  document.body.className='light'
+  const remaining=3-z.ids.length
+  const available=keys.filter(id=>!names().includes(row(id).n))
+  const coverId=z.ids[z.cover]||z.ids[0]
+  z.cover=Math.max(0,z.ids.indexOf(coverId))
+  const slots=Array.from({length:3},(_,index)=>{
+   const id=z.ids[index]
+   if(!id)return '<div class="emptySlot">'+(index+1)+' / 3</div>'
+   const r=row(id)
+   return '<div class="chosenSlot" style="--stripe:'+lineInk(r)+'"><img alt="" src="'+photoURL(r)+'"><b>'+r.n+'</b><div>'+
+    (index?B('up'+index,'↑ 上移'):'')+B('cut'+index,'移出')+'</div></div>'
+  }).join('')
+  const picker=remaining?'<div class="zPick">'+available.map(id=>{
+   const r=row(id)
+   return '<button data-select-note="'+id+'"><img src="'+photoURL(r)+'" alt=""><span>'+r.n+'</span> ＋</button>'
+  }).join('')+'</div>':''
+  const prompt=remaining?(available.length?'選擇三個不同車站':'收藏更多車站，完成三站小誌。'):'三站已齊，可以預覽。'
+  main.innerHTML='<article class="issueEdit">'+topbar('saved','CITY ZINE　/　私人草稿')+
+   '<h1 class="memo">'+esc(z.title)+'</h1><p>'+prompt+'</p><div class="zSlots">'+slots+'</div>'+picker+
+   (remaining?actions(A('library','探索車站'),A('saved','文化收藏館')):'')+
+   '<div class="zDesk"><div><input id=name maxlength=40 aria-label="小誌題名" value="'+esc(z.title)+'">'+
+   '<label for="compareNote">跨站對讀</label><textarea rows="5" id=compareNote maxlength=500 placeholder="三個站，有甚麼相同與不同？">'+esc(z.thought)+'</textarea></div></div>'+
+   actions(A('saved','選擇手記'),remaining?'':B('preview','預覽小誌','cta'))+
+   '<div id="zChapters">'+z.ids.map((id,i)=>issueChapter(id,row(id),entries[id],i,ref(id))).join('')+'</div></article>'
+  function rearrange(){
+   z.cover=Math.max(0,z.ids.indexOf(coverId))
+   put('zine75',z)
+   book()
+  }
+  document.querySelectorAll('[data-select-note]').forEach(button=>button.onclick=()=>{
+   z.ids.push(button.dataset.selectNote)
+   rearrange()
+  })
+  z.ids.forEach((id,i)=>{
+   if(i)$('#up'+i).onclick=()=>{z.ids.splice(i-1,0,...z.ids.splice(i,1));rearrange()}
+   $('#cut'+i).onclick=()=>{z.ids.splice(i,1);rearrange()}
+  })
+  $('#name').oninput=()=>{
+   z.customTitle=!!$('#name').value.trim()
+   z.title=$('#name').value.trim()||'三站之間'
+   $('h1').textContent=z.title
+   put('zine75',z)
+  }
+  $('#compareNote').oninput=e=>{z.thought=e.target.value;put('zine75',z)}
+  configureBook(row)
+  $('.zDesk').append($('#coverSample'))
+  $('#coverChoice').disabled=!z.ids.length
+  if(!remaining)$('#preview').onclick=()=>{
+   const chapters=z.ids.map(id=>[row(id).n,entries[id].date,entries[id].lesson||row(id).story,entries[id].obs,entries[id].text,ref(id)].filter(Boolean).join('\n'))
+   bindIssue(row,book,[z.title,...chapters,z.thought].join('\n\n'))
+  }
  }
  if(page==='zine')book();else paint()
 }
 function download(text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));a.download='站間-私人手記.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
 window.onhashchange=render;render()
+const publicSite='https://lihorace04-cpu.github.io/mtr-mystery-stop/'
+const offlineSupported=location.protocol!=='file:'&&'serviceWorker' in navigator&&isSecureContext
+if(offlineSupported){
+ navigator.serviceWorker.register('./sw.js').catch(()=>{})
+}
+let savingPack=false
+async function storePhotos(button,status){
+ if(savingPack)return
+ savingPack=true
+ button.disabled=true
+ try{
+  if(!navigator.serviceWorker.controller)throw Error('waiting')
+  const response=await fetch('offline.json')
+  if(!response.ok)throw Error('list')
+  const paths=await response.json()
+  let done=0
+  status.textContent='0 / '+paths.length
+  async function worker(){
+   while(queue.length){
+    const path=queue.shift()
+    const resource=await fetch(path)
+    if(!resource.ok||!(await caches.match(path)))throw Error('storage')
+    status.textContent=(++done)+' / '+paths.length
+   }
+  }
+  const queue=[...paths]
+  await Promise.allSettled(Array.from({length:4},worker))
+  if(done!==paths.length)throw Error('incomplete')
+  status.textContent='離線相片與地圖已備妥'
+ }catch{
+  status.textContent='請檢查網絡及剩餘空間，重新整理後再試。'
+ }finally{
+  savingPack=false
+  button.disabled=false
+ }
+}
+function publishingTools(){
+ const profile=document.body.dataset.page==='profile'
+ const preferences=document.body.dataset.page==='preferences'
+ const lesson=document.querySelector('.lessonNav')
+ if(profile||lesson){
+  const button=document.createElement('button')
+  button.className='inkTool'
+  button.textContent=lesson?'分享這堂課':'分享站間'
+  const url=publicSite+(lesson?location.hash:'')
+  button.onclick=async()=>{
+   try{
+    if(navigator.share)await navigator.share({title:document.title,url})
+    else{
+     await navigator.clipboard.writeText(url)
+     button.textContent='連結已複製'
+    }
+   }catch(error){
+    if(error.name!=='AbortError')window.prompt('URL',url)
+   }
+  }
+  if(lesson)lesson.append(button)
+  else document.querySelector('.stats').after(button)
+ }
+ if(preferences&&offlineSupported){
+  const section=document.createElement('section')
+  section.innerHTML='<h2>離線閱讀</h2><p>下載 215 張照片、特輯及香港街道圖，約 62 MB。瀏覽器可在空間不足時移除快取。</p><button class="ticket">下載離線資料</button><p role="status"></p>'
+  main.querySelector('article').append(section)
+  const button=section.querySelector('button')
+  button.onclick=()=>storePhotos(button,section.querySelector('[role=status]'))
+ }
+}
+window.addEventListener('hashchange',publishingTools)
+publishingTools()

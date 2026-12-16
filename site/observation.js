@@ -51,4 +51,11 @@ function setupSolar(){
  }
  draw(false)
  b.onclick=()=>draw(!panel.classList.contains('lit'))
+ panel.insertAdjacentHTML('beforeend','<button type="button" id="shadeSun" aria-pressed="false">加上遮蔭</button><p role="status" id="shadeEffect"></p>')
+ $('#shadeSun').onclick=()=>{
+  const shaded=panel.classList.toggle('shaded')
+  $('#shadeSun').setAttribute('aria-pressed',String(shaded))
+  $('#shadeSun').textContent=shaded?'移開遮蔭':'加上遮蔭'
+  $('#shadeEffect').textContent=shaded?'遮蔭會減少直射光，光伏發電量也可能下降。這是原理示意，實際供電量還受天氣和設備影響。':'讓陽光再次照到步道，看看光能如何轉成電能。'
+ }
 }

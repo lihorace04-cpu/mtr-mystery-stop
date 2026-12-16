@@ -81,3 +81,8 @@
  .sitePlace{font-size:14px;margin-bottom:13px}
  .lessonNav{padding-bottom:0}
 }
+.photoEssay:not(.double){grid-template-areas:"pics read" "pics story" "tools note"}
+.photoEssay.double{grid-template-areas:"pics pics" "tools tools" "read story" "note note"}
+.photoEssay .photoNotes{margin:0;background:transparent;padding:0;border:0}
+.photoEssay .photoNotes summary{cursor:pointer;font-weight:700;line-height:1.5;padding:10px 0}
+.photoEssay .visualNote{order:1}
